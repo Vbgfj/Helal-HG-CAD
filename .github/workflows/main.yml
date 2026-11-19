@@ -1,50 +1,42 @@
-name: Build Offline APK
+name: Build Offline APKon:push:branches: [ main ]workflow_dispatch:jobs:build:runs-on: ubuntu-lateststeps:
+  - name: Checkout Source Code
+    uses: actions/checkout@v4
 
-on:
-  push:
-    branches: [ main ]
+  - name: Set up Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: '20'
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+  - name: Set up Java 17
+    uses: actions/setup-java@v4
+    with:
+      distribution: 'temurin'
+      java-version: '17'
 
-    steps:
-    - name: Checkout Source Code
-      uses: actions/checkout@v3
+  - name: Install Dependencies
+    run: npm install
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-size: 18
+  - name: Add Android Platform
+    run: npx cap add android
 
-    - name: Install Android SDK & Java
-      uses: actions/setup-java@v3
-      with:
-        distribution: 'zulu'
-        java-version: '17'
+  - name: Generate App Icon (if assets/icon.png exists)
+    run: |
+      if [ -f "assets/icon.png" ]; then
+        npx --yes @capacitor/assets generate --android
+      fi
 
-    - name: Install Web Dependencies
-      run: |
-        npm install
-        npm install -g @capacitor/cli
+  - name: Sync Web Assets to Android
+    run: npx cap sync android
 
-    - name: Initialize Android Platform
-      run: |
-        npx cap add android
+  - name: Build Android APK (Debug)
+    run: |
+      cd android
+      chmod +x gradlew
+      ./gradlew assembleDebug
 
-    - name: Copy App Assets & Icon
-      run: |
-        # نسخ الأيقونة وتوزيعها على مجلدات أندرويد لـ Splash و Launcher
-        # (يمكن لـ capacitor/assets توليدها تلقائياً، أو نضعها يدوياً)
-        npx cap sync
-
-    - name: Build Android APK (Debug Mode)
-      run: |
-        cd android
-        ./gradlew assembleDebug
-
-    - name: Upload APK as Artifact
-      uses: actions/upload-artifact@v3
-      with:
-        name: Helal-HG-Offline.apk
-        path: android/app/build/outputs/apk/debug/app-debug.apk
+  - name: Upload APK Artifact
+    uses: actions/upload-artifact@v4
+    with:
+      name: Helal-HG-Offline-APK
+      path: android/app/build/outputs/apk/debug/app-debug.apk
+ 
