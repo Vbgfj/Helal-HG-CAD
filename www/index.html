@@ -907,8 +907,7 @@
     async function saveFileNativeOrWeb(filename, blob) {
       if (window.Capacitor && window.Capacitor.isNativePlatform()) {
         try {
-          const { Filesystem, Directory } = window.Capacitor.Plugins;
-          const { Share } = window.Capacitor.Plugins;
+          const { Filesystem, Share } = window.Capacitor.Plugins;
 
           const base64Data = await new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -920,7 +919,7 @@
           const savedFile = await Filesystem.writeFile({
             path: filename,
             data: base64Data,
-            directory: Directory.Cache
+            directory: 'CACHE'
           });
 
           await Share.share({
