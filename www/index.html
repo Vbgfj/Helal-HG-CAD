@@ -990,18 +990,70 @@
     // ================= EXPORTS (DXF, SVG, FULL ARABIC DIMENSIONED PDF) =================
     function exportDXF() {
       if (!entities.length) return showToast('اللوحة فارغة!', true);
-      let dxf = '0\nSECTION\n2\nENTITIES\n';
+      let dxf = '0
+SECTION
+2
+ENTITIES
+';
       entities.forEach(e => {
         if (e.type === 'LINE') {
-          dxf += `0\nLINE\n8\n${e.layer}\n10\n${e.x1.toFixed(3)}\n20\n${e.y1.toFixed(3)}\n30\n0.0\n11\n${e.x2.toFixed(3)}\n21\n${e.y2.toFixed(3)}\n31\n0.0\n`;
+          dxf += `0
+LINE
+8
+${e.layer}
+10
+${e.x1.toFixed(3)}
+20
+${e.y1.toFixed(3)}
+30
+0.0
+11
+${e.x2.toFixed(3)}
+21
+${e.y2.toFixed(3)}
+31
+0.0
+`;
         } else if (e.type === 'CIRCLE') {
-          dxf += `0\nCIRCLE\n8\n${e.layer}\n10\n${e.cx.toFixed(3)}\n20\n${e.cy.toFixed(3)}\n30\n0.0\n40\n${e.r.toFixed(3)}\n`;
+          dxf += `0
+CIRCLE
+8
+${e.layer}
+10
+${e.cx.toFixed(3)}
+20
+${e.cy.toFixed(3)}
+30
+0.0
+40
+${e.r.toFixed(3)}
+`;
         } else if (e.type === 'ARC') {
-          dxf += `0\nARC\n8\n${e.layer}\n10\n${e.cx.toFixed(3)}\n20\n${e.cy.toFixed(3)}\n30\n0.0\n40\n${e.r.toFixed(3)}\n50\n${(e.start*180/Math.PI).toFixed(3)}\n51\n${(e.end*180/Math.PI).toFixed(3)}\n`;
+          dxf += `0
+ARC
+8
+${e.layer}
+10
+${e.cx.toFixed(3)}
+20
+${e.cy.toFixed(3)}
+30
+0.0
+40
+${e.r.toFixed(3)}
+50
+${(e.start*180/Math.PI).toFixed(3)}
+51
+${(e.end*180/Math.PI).toFixed(3)}
+`;
         }
       });
-      dxf += '0\nENDSEC\n0\nEOF\n';
-      saveFileNativeOrWeb('Helal_HG_Design.dxf', new Blob([dxf], { type: 'application/dxf' }));
+      dxf += '0
+ENDSEC
+0
+EOF
+';
+      saveFileNativeOrWeb(`Helal_HG_Design_${Date.now()}.dxf`, new Blob([dxf], { type: 'application/dxf' }));
     }
 
     function exportSVG() {
@@ -1014,7 +1066,7 @@
         else if (e.type === 'CIRCLE') svg += `<circle cx="${e.cx}" cy="${-e.cy}" r="${e.r}" fill="none" stroke="#000" stroke-width="1"/>`;
       });
       svg += '</svg>';
-      saveFileNativeOrWeb('Helal_HG_Design.svg', new Blob([svg], { type: 'image/svg+xml' }));
+      saveFileNativeOrWeb(`Helal_HG_Design_${Date.now()}.svg`, new Blob([svg], { type: 'image/svg+xml' }));
     }
 
     // High-Resolution Arabic & Dimensioned Blueprint Renderer -> Offline JPEG-PDF
@@ -1293,32 +1345,50 @@
         byteLen += b.length;
       };
 
-      pushStr('%PDF-1.4\n');
+      pushStr('%PDF-1.4
+');
       offsets.push(byteLen);
-      pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n');
+      pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+');
       offsets.push(byteLen);
-      pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n');
+      pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+');
       offsets.push(byteLen);
-      pushStr('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >> endobj\n');
+      pushStr('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >> endobj
+');
 
-      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q\n';
+      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q
+';
       offsets.push(byteLen);
-      pushStr(`4 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}endstream endobj\n`);
+      pushStr(`4 0 obj << /Length ${contentStream.length} >> stream
+${contentStream}endstream endobj
+`);
 
       offsets.push(byteLen);
-      pushStr(`5 0 obj << /Type /XObject /Subtype /Image /Width ${pdfW} /Height ${pdfH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >> stream\n`);
+      pushStr(`5 0 obj << /Type /XObject /Subtype /Image /Width ${pdfW} /Height ${pdfH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >> stream
+`);
       pushBytes(imgBytes);
-      pushStr('\nendstream endobj\n');
+      pushStr('
+endstream endobj
+');
 
       const xrefStart = byteLen;
-      pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+      pushStr(`xref
+0 ${offsets.length}
+0000000000 65535 f 
+`);
       for (let i = 1; i < offsets.length; i++) {
-        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n 
+');
       }
-      pushStr(`trailer << /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+      pushStr(`trailer << /Size ${offsets.length} /Root 1 0 R >>
+startxref
+${xrefStart}
+%%EOF`);
 
       const pdfBlob = new Blob(parts, { type: 'application/pdf' });
-      saveFileNativeOrWeb('Helal_HG_Blueprint.pdf', pdfBlob);
+      const uniqueName = `Helal_HG_Blueprint_${Date.now()}.pdf`;
+      saveFileNativeOrWeb(uniqueName, pdfBlob);
     }
   </script>
 </body>
