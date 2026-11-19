@@ -1,4 +1,4 @@
-name: Build Offline APKon:push:branches: [ main ]workflow_dispatch:jobs:build:runs-on: ubuntu-lateststeps:
+name: Build Offline APKon:push:branches:- mainworkflow_dispatch:jobs:build:runs-on: ubuntu-lateststeps:
   - name: Checkout Source Code
     uses: actions/checkout@v4
 
@@ -17,12 +17,15 @@ name: Build Offline APKon:push:branches: [ main ]workflow_dispatch:jobs:build:ru
     run: npm install
 
   - name: Add Android Platform
-    run: npx cap add android
+    run: |
+      if [ ! -d "android" ]; then
+        npx cap add android
+      fi
 
   - name: Generate App Icon (if assets/icon.png exists)
     run: |
       if [ -f "assets/icon.png" ]; then
-        npx --yes @capacitor/assets generate --android
+        npx --yes @capacitor/assets generate --android || true
       fi
 
   - name: Sync Web Assets to Android
