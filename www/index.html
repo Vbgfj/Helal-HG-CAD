@@ -909,30 +909,35 @@
         try {
           const { Filesystem, Directory } = window.Capacitor.Plugins;
           const { Share } = window.Capacitor.Plugins;
-          const reader = new FileReader();
-          reader.readAsDataURL(blob);
-          reader.onloadend = async function () {
-            const base64Data = reader.result.split(',')[1];
-            const savedFile = await Filesystem.writeFile({
-              path: 'Helal_HG/' + filename,
-              data: base64Data,
-              directory: Directory.Documents,
-              recursive: true
-            });
-            showToast('تم الحفظ في Documents/Helal_HG/' + filename);
-            await Share.share({
-              title: filename,
-              text: 'لوحة هندسية من ورشة Helal HG',
-              url: savedFile.uri,
-              dialogTitle: 'حفظ أو مشاركة الملف'
-            });
-          };
+
+          const base64Data = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+
+          const savedFile = await Filesystem.writeFile({
+            path: filename,
+            data: base64Data,
+            directory: Directory.Cache
+          });
+
+          await Share.share({
+            title: filename,
+            text: 'لوحة هندسية من ورشة Helal HG',
+            url: savedFile.uri,
+            dialogTitle: 'حفظ أو مشاركة اللوحة الهندسية'
+          });
+
+          showToast('تم تجهيز الملف: ' + filename);
           return;
         } catch (err) {
-          showToast('خطأ في الحفظ على الهاتف: ' + err.message, true);
+          alert('تفاصيل الخطأ: ' + (err.message || JSON.stringify(err)));
           return;
         }
       }
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
