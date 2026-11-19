@@ -10,17 +10,13 @@
       --panel-bg: #111827;
       --panel-border: #1e293b;
       --accent: #0ea5e9;
-      --accent-hover: #0284c7;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --success: #10b981;
-      --danger: #ef4444;
       --warning: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
     body { background: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
     
-    /* Top Navbar */
     .navbar {
       height: 56px; background: var(--panel-bg); border-bottom: 1px solid var(--panel-border);
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 20;
@@ -28,12 +24,12 @@
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; }
     .brand-badge {
       background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
-      padding: 4px 8px; border-radius: 6px; font-size: 13px; letter-spacing: 0.5px;
+      padding: 4px 8px; border-radius: 6px; font-size: 13px;
     }
     .export-group { display: flex; align-items: center; gap: 6px; }
     .btn {
       border: none; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #fff; transition: 0.15s;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #fff;
     }
     .btn:active { transform: scale(0.96); }
     .btn-dxf { background: #059669; }
@@ -41,16 +37,13 @@
     .btn-pdf { background: #e11d48; }
     .btn-menu { background: #1e293b; padding: 7px 10px; font-size: 16px; }
 
-    /* Main Workspace */
     .workspace { position: relative; flex: 1; display: flex; overflow: hidden; }
     canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 
-    /* Top Floating Drawing Tools */
     .floating-tools {
       position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(8px);
-      border: 1px solid var(--panel-border); border-radius: 12px;
-      padding: 6px; display: flex; gap: 6px; z-index: 10; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      background: rgba(17, 24, 39, 0.92); border: 1px solid var(--panel-border); border-radius: 12px;
+      padding: 6px; display: flex; gap: 6px; z-index: 10;
     }
     .tool-btn {
       width: 36px; height: 36px; border-radius: 8px; border: none; background: transparent;
@@ -58,7 +51,6 @@
     }
     .tool-btn.active { background: var(--accent); color: #fff; }
 
-    /* Left Zoom/Action Controls */
     .zoom-controls {
       position: absolute; top: 70px; left: 12px;
       background: rgba(17, 24, 39, 0.92); border: 1px solid var(--panel-border);
@@ -68,14 +60,10 @@
       width: 34px; height: 34px; border: none; background: transparent; color: var(--text-main);
       font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer;
     }
-    .zoom-controls button:hover { background: #1e293b; }
 
-    /* Bottom Elements Breakdown Drawer */
     .details-card {
       position: absolute; bottom: 34px; right: 12px; width: 290px; max-width: calc(100vw - 24px);
-      background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(8px);
-      border: 1px solid var(--panel-border); border-radius: 12px; z-index: 10;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden;
+      background: rgba(17, 24, 39, 0.95); border: 1px solid var(--panel-border); border-radius: 12px; z-index: 10; overflow: hidden;
     }
     .details-header {
       padding: 10px 12px; background: #1e293b; display: flex; justify-content: space-between;
@@ -95,14 +83,12 @@
       display: flex; justify-content: space-between;
     }
 
-    /* Status Bar */
     .statusbar {
       height: 26px; background: #090d16; border-top: 1px solid var(--panel-border);
       padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
       font-size: 11px; color: var(--text-muted); z-index: 15;
     }
 
-    /* Side Drawer */
     .drawer {
       position: fixed; top: 56px; right: 0; bottom: 26px; width: 340px; max-width: 92vw;
       background: var(--panel-bg); border-left: 1px solid var(--panel-border);
@@ -124,7 +110,6 @@
       width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff;
       border-radius: 8px; padding: 9px 10px; font-size: 13px; outline: none;
     }
-    textarea:focus, input:focus, select:focus { border-color: var(--accent); }
     .primary-btn {
       width: 100%; padding: 11px; background: linear-gradient(135deg, #0ea5e9, #2563eb);
       border: none; border-radius: 8px; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
@@ -133,14 +118,12 @@
       background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 7px 10px;
       border-radius: 8px; font-size: 11px; text-align: right; cursor: pointer; line-height: 1.4;
     }
-    .preset-chip:hover { border-color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Toast & Loader */
     .toast {
       position: fixed; bottom: 40px; left: 14px; background: #065f46; border: 1px solid #10b981;
       color: #ecfdf5; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      z-index: 50; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      z-index: 50; display: none;
     }
     .loader-overlay {
       position: fixed; inset: 0; background: rgba(11, 17, 32, 0.85); z-index: 60;
@@ -155,7 +138,6 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
   <header class="navbar">
     <div class="export-group">
       <button class="btn btn-dxf" onclick="exportDXF()">DXF ⬇</button>
@@ -169,11 +151,9 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="workspace">
     <canvas id="cadCanvas"></canvas>
 
-    <!-- Floating Tools -->
     <div class="floating-tools">
       <button class="tool-btn active" id="tool-select" onclick="setTool('select')" title="تحديد">↖</button>
       <button class="tool-btn" id="tool-pan" onclick="setTool('pan')" title="تحريك">✋</button>
@@ -183,16 +163,14 @@
       <button class="tool-btn" id="tool-measure" onclick="setTool('measure')" title="قياس">📏</button>
     </div>
 
-    <!-- Zoom Controls -->
     <div class="zoom-controls">
-      <button onclick="zoomBy(1.2)" title="تكبير">+</button>
-      <button onclick="zoomBy(0.8)" title="تصغير">−</button>
-      <button onclick="fitToScreen()" title="توسيط">⊡</button>
-      <button onclick="undoLast()" title="تراجع">↩</button>
-      <button onclick="clearCanvas()" style="color:#f87171" title="مسح">✕</button>
+      <button onclick="zoomBy(1.2)">+</button>
+      <button onclick="zoomBy(0.8)">−</button>
+      <button onclick="fitToScreen()">⊡</button>
+      <button onclick="undoLast()">↩</button>
+      <button onclick="clearCanvas()" style="color:#f87171">✕</button>
     </div>
 
-    <!-- Elements Breakdown Card -->
     <div class="details-card">
       <div class="details-header" onclick="toggleDetails()">
         <span>تفاصيل عناصر الرسم <span class="badge-count" id="totalElementsBadge">0</span></span>
@@ -206,14 +184,12 @@
     </div>
   </main>
 
-  <!-- Bottom Status Bar -->
   <footer class="statusbar">
     <span>الوحدة: <strong>mm</strong> | Offline 📴</span>
     <span id="dimsLabel">الأبعاد: 0 × 0 mm</span>
     <span id="coordsLabel">X: 0.0 Y: 0.0</span>
   </footer>
 
-  <!-- Side Drawer -->
   <aside class="drawer open" id="sideDrawer">
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('ai', this)">المصمم بالوصف</button>
@@ -221,7 +197,6 @@
       <button class="tab-btn" onclick="switchTab('saved', this)">المحفوظات</button>
     </div>
 
-    <!-- Tab 1: Text-to-CAD -->
     <div class="tab-content active" id="tab-ai">
       <div>
         <label>اكتب وصف الرسمة بالمقاسات (سنتي أو مللي):</label>
@@ -254,7 +229,6 @@
       </div>
     </div>
 
-    <!-- Tab 2: Lathe & CNC Templates -->
     <div class="tab-content" id="tab-lathe">
       <div>
         <label>اختر قالب الخراطة / الـ CNC:</label>
@@ -271,7 +245,6 @@
       <button class="primary-btn" onclick="applyTemplate()">تطبيق القالب على اللوحة</button>
     </div>
 
-    <!-- Tab 3: Saved Projects (Offline) -->
     <div class="tab-content" id="tab-saved">
       <div class="grid-2">
         <input type="text" id="saveProjectName" placeholder="اسم التصميم للحفظ..." />
@@ -281,7 +254,6 @@
     </div>
   </aside>
 
-  <!-- Loader & Toast -->
   <div class="loader-overlay" id="loaderOverlay">
     <div class="spinner"></div>
     <div style="font-weight:700; font-size:14px;">جاري الحساب الهندسي وتوليد الرسم...</div>
@@ -289,7 +261,7 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    // ================= STATE =================
+    const NL = String.fromCharCode(10);
     const canvas = document.getElementById('cadCanvas');
     const ctx = canvas.getContext('2d');
     let entities = [];
@@ -299,7 +271,6 @@
     let cam = { x: 0, y: 0, zoom: 1 };
     let isDragging = false, dragStart = { x: 0, y: 0 }, drawStart = null, mouseWorld = { x: 0, y: 0 };
 
-    // ================= INIT & RESIZE =================
     function resizeCanvas() {
       canvas.width = canvas.parentElement.clientWidth;
       canvas.height = canvas.parentElement.clientHeight;
@@ -350,7 +321,6 @@
       arrow.textContent = body.classList.contains('collapsed') ? '▲' : '▼';
     }
 
-    // ================= GEOMETRY BUILDERS =================
     function pushHistory() {
       historyStack.push(JSON.stringify(entities));
       if (historyStack.length > 20) historyStack.shift();
@@ -367,9 +337,9 @@
 
     function buildFlange(od, id, holeDia, holeCount) {
       const list = [];
-      list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: od / 2, layer: 'OUTLINE', label: `القطر الخارجي للفلانشة (Ø${od}mm)`, dimText: `Ø${od}` });
+      list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: od / 2, layer: 'OUTLINE', label: 'القطر الخارجي للفلانشة (Ø' + od + 'mm)', dimText: 'Ø' + od });
       if (id > 0) {
-        list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: id / 2, layer: 'HOLES', label: `القطر الداخلي للفلانشة (Ø${id}mm)`, dimText: `Ø${id}` });
+        list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: id / 2, layer: 'HOLES', label: 'القطر الداخلي للفلانشة (Ø' + id + 'mm)', dimText: 'Ø' + id });
       }
       const pcd = (od + id) / 2;
       if (holeCount > 0 && holeDia > 0) {
@@ -381,8 +351,8 @@
             cy: (pcd / 2) * Math.sin(ang),
             r: holeDia / 2,
             layer: 'HOLES',
-            label: `ثقب مسمار تثبيت (Ø${holeDia}mm)`,
-            dimText: i === 0 ? `Ø${holeDia} (${holeCount}x)` : null
+            label: 'ثقب مسمار تثبيت (Ø' + holeDia + 'mm)',
+            dimText: i === 0 ? ('Ø' + holeDia + ' (' + holeCount + 'x)') : null
           });
         }
       }
@@ -395,16 +365,16 @@
       const x0 = -totalL / 2;
       const x1 = x0 + l1, x2 = x1 + l2, x3 = x2 + l3;
       const r1 = d1 / 2, r2 = d2 / 2, r3 = d3 / 2;
-      const lbl = `محيط العمود المدرج (طول ${totalL}mm)`;
+      const lbl = 'محيط العمود المدرج (طول ' + totalL + 'mm)';
 
       const segments = [
-        [x0, -r1, x0, r1, `Ø${d1}`],
-        [x0, r1, x1, r1, `${l1} mm`],
+        [x0, -r1, x0, r1, 'Ø' + d1],
+        [x0, r1, x1, r1, l1 + ' mm'],
         [x1, r1, x1, r2, null],
-        [x1, r2, x2, r2, `${l2} mm`],
+        [x1, r2, x2, r2, l2 + ' mm'],
         [x2, r2, x2, r3, null],
-        [x2, r3, x3, r3, `${l3} mm`],
-        [x3, r3, x3, -r3, `Ø${d3}`],
+        [x2, r3, x3, r3, l3 + ' mm'],
+        [x3, r3, x3, -r3, 'Ø' + d3],
         [x3, -r3, x2, -r3, null],
         [x2, -r3, x2, -r2, null],
         [x2, -r2, x1, -r2, null],
@@ -414,8 +384,8 @@
       segments.forEach(s => {
         list.push({ type: 'LINE', x1: s[0], y1: s[1], x2: s[2], y2: s[3], layer: 'OUTLINE', label: lbl, dimText: s[4] });
       });
-      list.push({ type: 'LINE', x1: x1, y1: -r1, x2: x1, y2: r1, layer: 'ENGRAVE', label: `كتف انتقال (Ø${d1} → Ø${d2})`, dimText: `Ø${d2}` });
-      list.push({ type: 'LINE', x1: x2, y1: -r2, x2: x2, y2: r2, layer: 'ENGRAVE', label: `كتف انتقال (Ø${d2} → Ø${d3})` });
+      list.push({ type: 'LINE', x1: x1, y1: -r1, x2: x1, y2: r1, layer: 'ENGRAVE', label: 'كتف انتقال (Ø' + d1 + ' → Ø' + d2 + ')', dimText: 'Ø' + d2 });
+      list.push({ type: 'LINE', x1: x2, y1: -r2, x2: x2, y2: r2, layer: 'ENGRAVE', label: 'كتف انتقال (Ø' + d2 + ' → Ø' + d3 + ')' });
       list.push({ type: 'LINE', x1: x0 - 15, y1: 0, x2: x3 + 15, y2: 0, layer: 'CENTER', label: 'خط محور الخراطة (Centerline)' });
       commitEntities(list);
     }
@@ -424,14 +394,14 @@
       const list = [];
       const x0 = -totalL / 2, x1 = x0 + flangeT, x2 = x0 + totalL;
       const rf = flangeD / 2, rb = bodyD / 2, ri = boreD / 2;
-      const lbl = `مقطع جلبة بشفة (Ø${flangeD} × ${totalL}mm)`;
+      const lbl = 'مقطع جلبة بشفة (Ø' + flangeD + ' × ' + totalL + 'mm)';
 
       const topPts = [[x0, ri], [x0, rf], [x1, rf], [x1, rb], [x2, rb], [x2, ri], [x0, ri]];
       const botPts = [[x0, -ri], [x0, -rf], [x1, -rf], [x1, -rb], [x2, -rb], [x2, -ri], [x0, -ri]];
-      const topDims = [`Ø${flangeD}`, `${flangeT} mm`, null, `${totalL - flangeT} mm`, `Ø${boreD}`, null];
+      const topDims = ['Ø' + flangeD, flangeT + ' mm', null, (totalL - flangeT) + ' mm', 'Ø' + boreD, null];
       for (let i = 0; i < topPts.length - 1; i++) {
         list.push({ type: 'LINE', x1: topPts[i][0], y1: topPts[i][1], x2: topPts[i+1][0], y2: topPts[i+1][1], layer: 'OUTLINE', label: lbl, dimText: topDims[i] });
-        list.push({ type: 'LINE', x1: botPts[i][0], y1: botPts[i][1], x2: botPts[i+1][0], y2: botPts[i+1][1], layer: 'OUTLINE', label: lbl, dimText: i === 2 ? `Ø${bodyD}` : null });
+        list.push({ type: 'LINE', x1: botPts[i][0], y1: botPts[i][1], x2: botPts[i+1][0], y2: botPts[i+1][1], layer: 'OUTLINE', label: lbl, dimText: i === 2 ? ('Ø' + bodyD) : null });
       }
       list.push({ type: 'LINE', x1: x0 - 15, y1: 0, x2: x2 + 15, y2: 0, layer: 'CENTER', label: 'خط محور الجلبة' });
       commitEntities(list);
@@ -440,7 +410,7 @@
     function buildHubKeyway(od, id, kwWidth, kwDepth) {
       const list = [];
       const rOut = od / 2, rIn = id / 2;
-      list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: rOut, layer: 'OUTLINE', label: `القطر الخارجي للصرة (Ø${od}mm)`, dimText: `Ø${od}` });
+      list.push({ type: 'CIRCLE', cx: 0, cy: 0, r: rOut, layer: 'OUTLINE', label: 'القطر الخارجي للصرة (Ø' + od + 'mm)', dimText: 'Ø' + od });
       const halfW = kwWidth / 2;
       const startAng = Math.asin(halfW / rIn);
       const yTop = rIn + kwDepth;
@@ -450,11 +420,11 @@
         type: 'ARC', cx: 0, cy: 0, r: rIn,
         start: (Math.PI / 2) + startAng,
         end: (2.5 * Math.PI) - startAng,
-        layer: 'HOLES', label: `ثقب الصرة الداخلي (Ø${id}mm)`, dimText: `Ø${id}`
+        layer: 'HOLES', label: 'ثقب الصرة الداخلي (Ø' + id + 'mm)', dimText: 'Ø' + id
       });
-      const kwLbl = `مجرى خابور (${kwWidth} × ${kwDepth}mm)`;
-      list.push({ type: 'LINE', x1: -halfW, y1: yBase, x2: -halfW, y2: yTop, layer: 'HOLES', label: kwLbl, dimText: `${kwDepth}mm` });
-      list.push({ type: 'LINE', x1: -halfW, y1: yTop, x2: halfW, y2: yTop, layer: 'HOLES', label: kwLbl, dimText: `${kwWidth}mm` });
+      const kwLbl = 'مجرى خابور (' + kwWidth + ' × ' + kwDepth + 'mm)';
+      list.push({ type: 'LINE', x1: -halfW, y1: yBase, x2: -halfW, y2: yTop, layer: 'HOLES', label: kwLbl, dimText: kwDepth + 'mm' });
+      list.push({ type: 'LINE', x1: -halfW, y1: yTop, x2: halfW, y2: yTop, layer: 'HOLES', label: kwLbl, dimText: kwWidth + 'mm' });
       list.push({ type: 'LINE', x1: halfW, y1: yTop, x2: halfW, y2: yBase, layer: 'HOLES', label: kwLbl });
       commitEntities(list);
     }
@@ -463,9 +433,9 @@
       const list = [];
       const x0 = -w / 2, y0 = -h / 2;
       const rectPts = [[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h], [x0, y0]];
-      const rDims = [`${w} mm`, `${h} mm`, null, null];
+      const rDims = [w + ' mm', h + ' mm', null, null];
       for (let i = 0; i < 4; i++) {
-        list.push({ type: 'LINE', x1: rectPts[i][0], y1: rectPts[i][1], x2: rectPts[i+1][0], y2: rectPts[i+1][1], layer: 'OUTLINE', label: `إطار اللوحة (${w}×${h}mm)`, dimText: rDims[i] });
+        list.push({ type: 'LINE', x1: rectPts[i][0], y1: rectPts[i][1], x2: rectPts[i+1][0], y2: rectPts[i+1][1], layer: 'OUTLINE', label: 'إطار اللوحة (' + w + '×' + h + 'mm)', dimText: rDims[i] });
       }
       const step = holeDia + gap;
       const usableW = w - 2 * margin, usableH = h - 2 * margin;
@@ -478,7 +448,7 @@
         const sy = y0 + margin + (usableH - actualH) / 2 + holeDia / 2;
         for (let i = 0; i < cols; i++) {
           for (let j = 0; j < rows; j++) {
-            list.push({ type: 'CIRCLE', cx: sx + i * step, cy: sy + j * step, r: holeDia / 2, layer: 'HOLES', label: `ثقب شبكة (Ø${holeDia}mm)`, dimText: (i === 0 && j === 0) ? `Ø${holeDia}` : null });
+            list.push({ type: 'CIRCLE', cx: sx + i * step, cy: sy + j * step, r: holeDia / 2, layer: 'HOLES', label: 'ثقب شبكة (Ø' + holeDia + 'mm)', dimText: (i === 0 && j === 0) ? ('Ø' + holeDia) : null });
           }
         }
       }
@@ -491,7 +461,7 @@
       if (r1 === r2) {
         const w = Math.PI * d1;
         const pts = [[-w/2, -h/2], [w/2, -h/2], [w/2, h/2], [-w/2, h/2], [-w/2, -h/2]];
-        const cDims = [`${w.toFixed(1)} mm`, `${h} mm`, null, null];
+        const cDims = [w.toFixed(1) + ' mm', h + ' mm', null, null];
         for (let i = 0; i < 4; i++) list.push({ type: 'LINE', x1: pts[i][0], y1: pts[i][1], x2: pts[i+1][0], y2: pts[i+1][1], layer: 'OUTLINE', label: 'إفراد أسطوانة', dimText: cDims[i] });
       } else {
         const L = Math.hypot(h, r1 - r2);
@@ -500,15 +470,14 @@
         const theta = (r1 / R1) * 2 * Math.PI;
         const start = Math.PI / 2 - theta / 2;
         const end = Math.PI / 2 + theta / 2;
-        list.push({ type: 'ARC', cx: 0, cy: -R1 / 2, r: R1, start, end, layer: 'OUTLINE', label: 'قوس المخروط الخارجي', dimText: `R=${R1.toFixed(1)}` });
-        list.push({ type: 'ARC', cx: 0, cy: -R1 / 2, r: R2, start, end, layer: 'OUTLINE', label: 'قوس المخروط الداخلي', dimText: `R=${R2.toFixed(1)}` });
-        list.push({ type: 'LINE', x1: R1 * Math.cos(start), y1: -R1/2 + R1 * Math.sin(start), x2: R2 * Math.cos(start), y2: -R1/2 + R2 * Math.sin(start), layer: 'OUTLINE', label: 'ضلع لحام المخروط', dimText: `${L.toFixed(1)} mm` });
+        list.push({ type: 'ARC', cx: 0, cy: -R1 / 2, r: R1, start, end, layer: 'OUTLINE', label: 'قوس المخروط الخارجي', dimText: 'R=' + R1.toFixed(1) });
+        list.push({ type: 'ARC', cx: 0, cy: -R1 / 2, r: R2, start, end, layer: 'OUTLINE', label: 'قوس المخروط الداخلي', dimText: 'R=' + R2.toFixed(1) });
+        list.push({ type: 'LINE', x1: R1 * Math.cos(start), y1: -R1/2 + R1 * Math.sin(start), x2: R2 * Math.cos(start), y2: -R1/2 + R2 * Math.sin(start), layer: 'OUTLINE', label: 'ضلع لحام المخروط', dimText: L.toFixed(1) + ' mm' });
         list.push({ type: 'LINE', x1: R1 * Math.cos(end), y1: -R1/2 + R1 * Math.sin(end), x2: R2 * Math.cos(end), y2: -R1/2 + R2 * Math.sin(end), layer: 'OUTLINE', label: 'ضلع لحام المخروط' });
       }
       commitEntities(list);
     }
 
-    // ================= TEXT-TO-CAD PARSER =================
     function usePreset(text) {
       document.getElementById('aiPrompt').value = text;
       generateFromText();
@@ -516,7 +485,7 @@
 
     function parseNumAfter(text, keywords, defaultVal) {
       for (const kw of keywords) {
-        const reg = new RegExp(kw + '\s*[:\-]?\s*(\d+(?:\.\d+)?)\s*(سنتيمتر|سنتي|سم|cm|متر|m|مللي|ملم|mm)?', 'i');
+        const reg = new RegExp(kw + '\\s*[:\\-]?\\s*(\\d+(?:\\.\\d+)?)\\s*(سنتيمتر|سنتي|سم|cm|متر|m|مللي|ملم|mm)?', 'i');
         const m = text.match(reg);
         if (m) {
           let val = parseFloat(m[1]);
@@ -561,17 +530,16 @@
           const holeDia = parseNumAfter(prompt, ['قطر', 'ثقب'], 12);
           const list = [];
           const pts = [[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2],[-w/2,-h/2]];
-          const rectDims = [`${w} mm`, `${h} mm`, null, null];
+          const rectDims = [w + ' mm', h + ' mm', null, null];
           for (let i = 0; i < 4; i++) {
-            list.push({ type: 'LINE', x1: pts[i][0], y1: pts[i][1], x2: pts[i+1][0], y2: pts[i+1][1], layer: 'OUTLINE', label: `إطار لوحة (${w}×${h}mm)`, dimText: rectDims[i] });
+            list.push({ type: 'LINE', x1: pts[i][0], y1: pts[i][1], x2: pts[i+1][0], y2: pts[i+1][1], layer: 'OUTLINE', label: 'إطار لوحة (' + w + '×' + h + 'mm)', dimText: rectDims[i] });
           }
           const off = Math.min(25, w * 0.12, h * 0.12);
           [[-w/2+off,-h/2+off],[w/2-off,-h/2+off],[w/2-off,h/2-off],[-w/2+off,h/2-off]].forEach((c, idx) => {
-            list.push({ type: 'CIRCLE', cx: c[0], cy: c[1], r: holeDia/2, layer: 'HOLES', label: `ثقب تثبيت (Ø${holeDia}mm)`, dimText: idx === 0 ? `Ø${holeDia}` : null });
+            list.push({ type: 'CIRCLE', cx: c[0], cy: c[1], r: holeDia/2, layer: 'HOLES', label: 'ثقب تثبيت (Ø' + holeDia + 'mm)', dimText: idx === 0 ? ('Ø' + holeDia) : null });
           });
           commitEntities(list);
         } else {
-          // Default Flange Parser
           const od = parseNumAfter(prompt, ['خارجي', 'القطر الخارجي', 'قطر'], 400);
           const id = parseNumAfter(prompt, ['داخلي', 'الداخلي'], 250);
           const spacing = parseNumAfter(prompt, ['كل', 'مسافة'], 0);
@@ -589,71 +557,19 @@
 
         if (window.innerWidth < 768) document.getElementById('sideDrawer').classList.remove('open');
         showToast('تم توليد الرسم الهندسي بنجاح!');
-      }, 350);
+      }, 300);
     }
 
-    // ================= TEMPLATES UI =================
     function renderTemplateFields() {
       const type = document.getElementById('templateSelect').value;
       const box = document.getElementById('templateFields');
       const templates = {
-        flange: `
-          <div class="grid-2">
-            <div><label>القطر الخارجي (mm):</label><input id="t_od" type="number" value="400"></div>
-            <div><label>القطر الداخلي (mm):</label><input id="t_id" type="number" value="250"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>قطر الثقب (mm):</label><input id="t_hd" type="number" value="12"></div>
-            <div><label>عدد الثقوب:</label><input id="t_hc" type="number" value="16"></div>
-          </div>`,
-        shaft: `
-          <div class="grid-2">
-            <div><label>قطر 1 (mm):</label><input id="t_d1" type="number" value="35"></div>
-            <div><label>طول 1 (mm):</label><input id="t_l1" type="number" value="80"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>قطر 2 (mm):</label><input id="t_d2" type="number" value="70"></div>
-            <div><label>طول 2 (mm):</label><input id="t_l2" type="number" value="75"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>قطر 3 (mm):</label><input id="t_d3" type="number" value="40"></div>
-            <div><label>طول 3 (mm):</label><input id="t_l3" type="number" value="70"></div>
-          </div>`,
-        bushing: `
-          <div class="grid-2">
-            <div><label>قطر الشفة (mm):</label><input id="t_fd" type="number" value="120"></div>
-            <div><label>سمك الشفة (mm):</label><input id="t_ft" type="number" value="15"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>قطر الجسم (mm):</label><input id="t_bd" type="number" value="90"></div>
-            <div><label>القطر الداخلي (mm):</label><input id="t_id" type="number" value="60"></div>
-          </div>
-          <div><label>الطول الكلي (mm):</label><input id="t_len" type="number" value="80"></div>`,
-        hub: `
-          <div class="grid-2">
-            <div><label>القطر الخارجي (mm):</label><input id="t_od" type="number" value="160"></div>
-            <div><label>قطر العمود (mm):</label><input id="t_id" type="number" value="50"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>عرض الخابور (mm):</label><input id="t_kw" type="number" value="14"></div>
-            <div><label>عمق المجرى (mm):</label><input id="t_kd" type="number" value="4"></div>
-          </div>`,
-        grid: `
-          <div class="grid-2">
-            <div><label>العرض X (mm):</label><input id="t_w" type="number" value="600"></div>
-            <div><label>الطول Y (mm):</label><input id="t_h" type="number" value="400"></div>
-          </div>
-          <div class="grid-2">
-            <div><label>الهامش (mm):</label><input id="t_m" type="number" value="30"></div>
-            <div><label>قطر الثقب (mm):</label><input id="t_hd" type="number" value="10"></div>
-          </div>
-          <div><label>المسافة بين الثقوب (mm):</label><input id="t_gap" type="number" value="15"></div>`,
-        cone: `
-          <div class="grid-2">
-            <div><label>الارتفاع (mm):</label><input id="t_h" type="number" value="300"></div>
-            <div><label>القطر الكبير (mm):</label><input id="t_d1" type="number" value="250"></div>
-          </div>
-          <div><label>القطر الصغير (mm):</label><input id="t_d2" type="number" value="120"></div>`
+        flange: '<div class="grid-2"><div><label>القطر الخارجي (mm):</label><input id="t_od" type="number" value="400"></div><div><label>القطر الداخلي (mm):</label><input id="t_id" type="number" value="250"></div></div><div class="grid-2"><div><label>قطر الثقب (mm):</label><input id="t_hd" type="number" value="12"></div><div><label>عدد الثقوب:</label><input id="t_hc" type="number" value="16"></div></div>',
+        shaft: '<div class="grid-2"><div><label>قطر 1 (mm):</label><input id="t_d1" type="number" value="35"></div><div><label>طول 1 (mm):</label><input id="t_l1" type="number" value="80"></div></div><div class="grid-2"><div><label>قطر 2 (mm):</label><input id="t_d2" type="number" value="70"></div><div><label>طول 2 (mm):</label><input id="t_l2" type="number" value="75"></div></div><div class="grid-2"><div><label>قطر 3 (mm):</label><input id="t_d3" type="number" value="40"></div><div><label>طول 3 (mm):</label><input id="t_l3" type="number" value="70"></div></div>',
+        bushing: '<div class="grid-2"><div><label>قطر الشفة (mm):</label><input id="t_fd" type="number" value="120"></div><div><label>سمك الشفة (mm):</label><input id="t_ft" type="number" value="15"></div></div><div class="grid-2"><div><label>قطر الجسم (mm):</label><input id="t_bd" type="number" value="90"></div><div><label>القطر الداخلي (mm):</label><input id="t_id" type="number" value="60"></div></div><div><label>الطول الكلي (mm):</label><input id="t_len" type="number" value="80"></div>',
+        hub: '<div class="grid-2"><div><label>القطر الخارجي (mm):</label><input id="t_od" type="number" value="160"></div><div><label>قطر العمود (mm):</label><input id="t_id" type="number" value="50"></div></div><div class="grid-2"><div><label>عرض الخابور (mm):</label><input id="t_kw" type="number" value="14"></div><div><label>عمق المجرى (mm):</label><input id="t_kd" type="number" value="4"></div></div>',
+        grid: '<div class="grid-2"><div><label>العرض X (mm):</label><input id="t_w" type="number" value="600"></div><div><label>الطول Y (mm):</label><input id="t_h" type="number" value="400"></div></div><div class="grid-2"><div><label>الهامش (mm):</label><input id="t_m" type="number" value="30"></div><div><label>قطر الثقب (mm):</label><input id="t_hd" type="number" value="10"></div></div><div><label>المسافة بين الثقوب (mm):</label><input id="t_gap" type="number" value="15"></div>',
+        cone: '<div class="grid-2"><div><label>الارتفاع (mm):</label><input id="t_h" type="number" value="300"></div><div><label>القطر الكبير (mm):</label><input id="t_d1" type="number" value="250"></div></div><div><label>القطر الصغير (mm):</label><input id="t_d2" type="number" value="120"></div>'
       };
       box.innerHTML = templates[type];
     }
@@ -671,7 +587,6 @@
       showToast('تم تطبيق القالب بنجاح!');
     }
 
-    // ================= BREAKDOWN & BOUNDING BOX =================
     function getBoundingBox() {
       if (!entities.length) return { minX: -100, minY: -100, maxX: 100, maxY: 100, w: 200, h: 200 };
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -700,7 +615,7 @@
       entities.forEach(e => {
         const len = getEntityLength(e);
         if (e.layer !== 'CENTER') totalLen += len;
-        const lbl = e.label || (e.type === 'CIRCLE' ? `دائرة (Ø${(e.r*2).toFixed(1)}mm)` : 'خط رسم يدوي');
+        const lbl = e.label || (e.type === 'CIRCLE' ? ('دائرة (Ø' + (e.r*2).toFixed(1) + 'mm)') : 'خط رسم يدوي');
         if (!map.has(lbl)) map.set(lbl, { count: 0, totalLen: 0, layer: e.layer });
         const item = map.get(lbl);
         item.count += 1;
@@ -710,20 +625,14 @@
       document.getElementById('totalElementsBadge').textContent = entities.length;
       document.getElementById('totalCutLength').textContent = (totalLen / 1000).toFixed(2) + ' م';
       const bb = getBoundingBox();
-      document.getElementById('dimsLabel').textContent = `الأبعاد: ${bb.w.toFixed(1)} × ${bb.h.toFixed(1)} mm`;
+      document.getElementById('dimsLabel').textContent = 'الأبعاد: ' + bb.w.toFixed(1) + ' × ' + bb.h.toFixed(1) + ' mm';
 
       const body = document.getElementById('detailsBody');
       body.innerHTML = '';
       map.forEach((info, label) => {
         const div = document.createElement('div');
         div.className = 'el-item' + (highlightedLabel === label ? ' highlighted' : '');
-        div.innerHTML = `
-          <div>
-            <div style="font-weight:700; color:#f8fafc;">${label}</div>
-            <div style="font-size:10px; color:#94a3b8;">الطول: ${info.totalLen.toFixed(1)} mm</div>
-          </div>
-          <span class="el-qty">${info.count} ×</span>
-        `;
+        div.innerHTML = '<div><div style="font-weight:700; color:#f8fafc;">' + label + '</div><div style="font-size:10px; color:#94a3b8;">الطول: ' + info.totalLen.toFixed(1) + ' mm</div></div><span class="el-qty">' + info.count + ' ×</span>';
         div.onclick = () => {
           highlightedLabel = (highlightedLabel === label) ? null : label;
           updateBreakdown();
@@ -733,11 +642,9 @@
       });
     }
 
-    // ================= CANVAS RENDERING (WITH ON-DRAWING DIMENSIONS) =================
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Grid
       const gridStep = 50 * cam.zoom;
       if (gridStep > 8) {
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
@@ -754,7 +661,6 @@
       ctx.translate(canvas.width / 2 + cam.x, canvas.height / 2 + cam.y);
       ctx.scale(cam.zoom, -cam.zoom);
 
-      // Origin Crosshair
       ctx.strokeStyle = 'rgba(14, 165, 233, 0.35)';
       ctx.lineWidth = 1 / cam.zoom;
       ctx.beginPath();
@@ -762,7 +668,6 @@
       ctx.moveTo(0, -25 / cam.zoom); ctx.lineTo(0, 25 / cam.zoom);
       ctx.stroke();
 
-      // Entities
       entities.forEach(e => {
         const isHi = highlightedLabel && e.label === highlightedLabel;
         ctx.beginPath();
@@ -779,8 +684,7 @@
         }
         ctx.stroke();
 
-        // Draw Dimension Text on Canvas
-        const dText = e.dimText || (e.type === 'CIRCLE' && e.r > 25 ? `Ø${(e.r*2).toFixed(0)}` : null);
+        const dText = e.dimText || (e.type === 'CIRCLE' && e.r > 25 ? ('Ø' + (e.r*2).toFixed(0)) : null);
         if (dText && cam.zoom > 0.25) {
           ctx.save();
           let lx = 0, ly = 0;
@@ -801,7 +705,6 @@
         }
       });
 
-      // Live Drawing Preview
       if (drawStart && ['line', 'rect', 'circle', 'measure'].includes(currentTool)) {
         ctx.setLineDash([5 / cam.zoom, 5 / cam.zoom]);
         ctx.strokeStyle = '#10b981';
@@ -841,7 +744,6 @@
     }
     function clearCanvas() { commitEntities([]); }
 
-    // ================= POINTER INTERACTIONS =================
     function setTool(t) {
       currentTool = t;
       document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
@@ -863,7 +765,7 @@
 
     canvas.addEventListener('pointermove', e => {
       mouseWorld = screenToWorld(e.clientX, e.clientY);
-      document.getElementById('coordsLabel').textContent = `X: ${mouseWorld.x.toFixed(1)} Y: ${mouseWorld.y.toFixed(1)}`;
+      document.getElementById('coordsLabel').textContent = 'X: ' + mouseWorld.x.toFixed(1) + ' Y: ' + mouseWorld.y.toFixed(1);
       if (!isDragging) return;
       if (currentTool === 'pan' || currentTool === 'select') {
         cam.x = e.clientX - dragStart.x;
@@ -878,21 +780,21 @@
         if (dist > 2) {
           if (currentTool === 'line') {
             pushHistory();
-            entities.push({ type: 'LINE', x1: drawStart.x, y1: drawStart.y, x2: mouseWorld.x, y2: mouseWorld.y, layer: 'OUTLINE', label: `خط يدوي (${dist.toFixed(1)}mm)`, dimText: `${dist.toFixed(1)} mm` });
+            entities.push({ type: 'LINE', x1: drawStart.x, y1: drawStart.y, x2: mouseWorld.x, y2: mouseWorld.y, layer: 'OUTLINE', label: 'خط يدوي (' + dist.toFixed(1) + 'mm)', dimText: dist.toFixed(1) + ' mm' });
             updateBreakdown();
           } else if (currentTool === 'circle') {
             pushHistory();
-            entities.push({ type: 'CIRCLE', cx: drawStart.x, cy: drawStart.y, r: dist, layer: 'HOLES', label: `دائرة يدوية (Ø${(dist*2).toFixed(1)}mm)`, dimText: `Ø${(dist*2).toFixed(1)}` });
+            entities.push({ type: 'CIRCLE', cx: drawStart.x, cy: drawStart.y, r: dist, layer: 'HOLES', label: 'دائرة يدوية (Ø' + (dist*2).toFixed(1) + 'mm)', dimText: 'Ø' + (dist*2).toFixed(1) });
             updateBreakdown();
           } else if (currentTool === 'rect') {
             pushHistory();
             const w = Math.abs(mouseWorld.x - drawStart.x), h = Math.abs(mouseWorld.y - drawStart.y);
             const pts = [[drawStart.x, drawStart.y], [mouseWorld.x, drawStart.y], [mouseWorld.x, mouseWorld.y], [drawStart.x, mouseWorld.y], [drawStart.x, drawStart.y]];
-            const rDims = [`${w.toFixed(0)} mm`, `${h.toFixed(0)} mm`, null, null];
-            for (let i = 0; i < 4; i++) entities.push({ type: 'LINE', x1: pts[i][0], y1: pts[i][1], x2: pts[i+1][0], y2: pts[i+1][1], layer: 'OUTLINE', label: `مستطيل (${w.toFixed(0)}×${h.toFixed(0)}mm)`, dimText: rDims[i] });
+            const rDims = [w.toFixed(0) + ' mm', h.toFixed(0) + ' mm', null, null];
+            for (let i = 0; i < 4; i++) entities.push({ type: 'LINE', x1: pts[i][0], y1: pts[i][1], x2: pts[i+1][0], y2: pts[i+1][1], layer: 'OUTLINE', label: 'مستطيل (' + w.toFixed(0) + '×' + h.toFixed(0) + 'mm)', dimText: rDims[i] });
             updateBreakdown();
           } else if (currentTool === 'measure') {
-            showToast(`المسافة المقاسة: ${dist.toFixed(2)} mm`);
+            showToast('المسافة المقاسة: ' + dist.toFixed(2) + ' mm');
           }
         }
       }
@@ -901,7 +803,6 @@
       draw();
     });
 
-    // ================= SAVED PROJECTS (OFFLINE) =================
     function saveCurrentProject() {
       const name = document.getElementById('saveProjectName').value.trim() || ('تصميم ' + new Date().toLocaleTimeString('ar-EG'));
       const saved = JSON.parse(localStorage.getItem('helal_hg_projects') || '[]');
@@ -916,15 +817,7 @@
       const saved = JSON.parse(localStorage.getItem('helal_hg_projects') || '[]');
       const box = document.getElementById('savedList');
       if (!saved.length) { box.innerHTML = '<div style="color:#64748b; font-size:12px; text-align:center;">لا توجد تصميمات محفوظة بعد.</div>'; return; }
-      box.innerHTML = saved.map((p, idx) => `
-        <div class="el-item">
-          <div onclick="openSaved(${idx})" style="flex:1;">
-            <div style="font-weight:700;">${p.name}</div>
-            <div style="font-size:10px; color:#94a3b8;">${p.date} • ${p.entities.length} عنصر</div>
-          </div>
-          <button class="btn" style="background:#7f1d1d; padding:4px 8px;" onclick="deleteSaved(${idx})">حذف</button>
-        </div>
-      `).join('');
+      box.innerHTML = saved.map((p, idx) => '<div class="el-item"><div onclick="openSaved(' + idx + ')" style="flex:1;"><div style="font-weight:700;">' + p.name + '</div><div style="font-size:10px; color:#94a3b8;">' + p.date + ' • ' + p.entities.length + ' عنصر</div></div><button class="btn" style="background:#7f1d1d; padding:4px 8px;" onclick="deleteSaved(' + idx + ')">حذف</button></div>').join('');
     }
 
     function openSaved(idx) {
@@ -942,12 +835,10 @@
       loadSavedList();
     }
 
-    // ================= NATIVE ANDROID + WEB FILE SAVER =================
     async function saveFileNativeOrWeb(filename, blob) {
       if (window.Capacitor && window.Capacitor.isNativePlatform()) {
         try {
           const { Filesystem, Share } = window.Capacitor.Plugins;
-
           const base64Data = await new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onloadend = () => resolve(reader.result.split(',')[1]);
@@ -971,7 +862,7 @@
           showToast('تم تجهيز الملف: ' + filename);
           return;
         } catch (err) {
-          alert('تفاصيل الخطأ: ' + (err.message || JSON.stringify(err)));
+          alert('خطأ في الحفظ: ' + (err.message || JSON.stringify(err)));
           return;
         }
       }
@@ -987,121 +878,63 @@
       showToast('تم تنزيل الملف: ' + filename);
     }
 
-    // ================= EXPORTS (DXF, SVG, FULL ARABIC DIMENSIONED PDF) =================
     function exportDXF() {
       if (!entities.length) return showToast('اللوحة فارغة!', true);
-      let dxf = '0
-SECTION
-2
-ENTITIES
-';
+      const lines = ['0', 'SECTION', '2', 'ENTITIES'];
       entities.forEach(e => {
         if (e.type === 'LINE') {
-          dxf += `0
-LINE
-8
-${e.layer}
-10
-${e.x1.toFixed(3)}
-20
-${e.y1.toFixed(3)}
-30
-0.0
-11
-${e.x2.toFixed(3)}
-21
-${e.y2.toFixed(3)}
-31
-0.0
-`;
+          lines.push('0', 'LINE', '8', e.layer, '10', e.x1.toFixed(3), '20', e.y1.toFixed(3), '30', '0.0', '11', e.x2.toFixed(3), '21', e.y2.toFixed(3), '31', '0.0');
         } else if (e.type === 'CIRCLE') {
-          dxf += `0
-CIRCLE
-8
-${e.layer}
-10
-${e.cx.toFixed(3)}
-20
-${e.cy.toFixed(3)}
-30
-0.0
-40
-${e.r.toFixed(3)}
-`;
+          lines.push('0', 'CIRCLE', '8', e.layer, '10', e.cx.toFixed(3), '20', e.cy.toFixed(3), '30', '0.0', '40', e.r.toFixed(3));
         } else if (e.type === 'ARC') {
-          dxf += `0
-ARC
-8
-${e.layer}
-10
-${e.cx.toFixed(3)}
-20
-${e.cy.toFixed(3)}
-30
-0.0
-40
-${e.r.toFixed(3)}
-50
-${(e.start*180/Math.PI).toFixed(3)}
-51
-${(e.end*180/Math.PI).toFixed(3)}
-`;
+          lines.push('0', 'ARC', '8', e.layer, '10', e.cx.toFixed(3), '20', e.cy.toFixed(3), '30', '0.0', '40', e.r.toFixed(3), '50', (e.start * 180 / Math.PI).toFixed(3), '51', (e.end * 180 / Math.PI).toFixed(3));
         }
       });
-      dxf += '0
-ENDSEC
-0
-EOF
-';
-      saveFileNativeOrWeb(`Helal_HG_Design_${Date.now()}.dxf`, new Blob([dxf], { type: 'application/dxf' }));
+      lines.push('0', 'ENDSEC', '0', 'EOF');
+      const dxf = lines.join(NL);
+      saveFileNativeOrWeb('Helal_HG_Design_' + Date.now() + '.dxf', new Blob([dxf], { type: 'application/dxf' }));
     }
 
     function exportSVG() {
       if (!entities.length) return showToast('اللوحة فارغة!', true);
       const bb = getBoundingBox();
       const pad = 25;
-      let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.minX-pad} ${-bb.maxY-pad} ${bb.w+pad*2} ${bb.h+pad*2}">`;
+      let svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (bb.minX - pad) + ' ' + (-bb.maxY - pad) + ' ' + (bb.w + pad * 2) + ' ' + (bb.h + pad * 2) + '">';
       entities.forEach(e => {
-        if (e.type === 'LINE') svg += `<line x1="${e.x1}" y1="${-e.y1}" x2="${e.x2}" y2="${-e.y2}" stroke="#000" stroke-width="1"/>`;
-        else if (e.type === 'CIRCLE') svg += `<circle cx="${e.cx}" cy="${-e.cy}" r="${e.r}" fill="none" stroke="#000" stroke-width="1"/>`;
+        if (e.type === 'LINE') svg += '<line x1="' + e.x1 + '" y1="' + (-e.y1) + '" x2="' + e.x2 + '" y2="' + (-e.y2) + '" stroke="#000" stroke-width="1"/>';
+        else if (e.type === 'CIRCLE') svg += '<circle cx="' + e.cx + '" cy="' + (-e.cy) + '" r="' + e.r + '" fill="none" stroke="#000" stroke-width="1"/>';
       });
       svg += '</svg>';
-      saveFileNativeOrWeb(`Helal_HG_Design_${Date.now()}.svg`, new Blob([svg], { type: 'image/svg+xml' }));
+      saveFileNativeOrWeb('Helal_HG_Design_' + Date.now() + '.svg', new Blob([svg], { type: 'image/svg+xml' }));
     }
 
-    // High-Resolution Arabic & Dimensioned Blueprint Renderer -> Offline JPEG-PDF
     function exportPDF() {
       if (!entities.length) return showToast('اللوحة فارغة!', true);
 
-      const pdfW = 1684, pdfH = 1190; // High-DPI A4 Landscape (2x 842x595)
+      const pdfW = 1684, pdfH = 1190;
       const offCanvas = document.createElement('canvas');
       offCanvas.width = pdfW;
       offCanvas.height = pdfH;
       const pCtx = offCanvas.getContext('2d');
 
-      // White Blueprint Paper Background
       pCtx.fillStyle = '#ffffff';
       pCtx.fillRect(0, 0, pdfW, pdfH);
 
-      // Outer Technical Border & Grid Divisions
       pCtx.strokeStyle = '#0f172a';
       pCtx.lineWidth = 4;
       pCtx.strokeRect(36, 36, pdfW - 72, pdfH - 72);
 
-      // Top Header Bar
       pCtx.fillStyle = '#f1f5f9';
       pCtx.fillRect(38, 38, pdfW - 76, 95);
       pCtx.beginPath();
       pCtx.moveTo(36, 133); pCtx.lineTo(pdfW - 36, 133);
       pCtx.stroke();
 
-      // Right Arabic Spec Sidebar (RTL)
       const sideX = pdfW - 490;
       pCtx.beginPath();
       pCtx.moveTo(sideX, 133); pCtx.lineTo(sideX, pdfH - 36);
       pCtx.stroke();
 
-      // Header Arabic Text
       const dateStr = new Date().toLocaleDateString('ar-EG');
       pCtx.direction = 'rtl';
       pCtx.textAlign = 'right';
@@ -1112,9 +945,8 @@ EOF
       pCtx.textAlign = 'left';
       pCtx.fillStyle = '#334155';
       pCtx.font = 'bold 21px Tahoma, Arial, sans-serif';
-      pCtx.fillText(`التاريخ: ${dateStr}  |  وحدة القياس: مليمتر (mm)`, 60, 95);
+      pCtx.fillText('التاريخ: ' + dateStr + '  |  وحدة القياس: مليمتر (mm)', 60, 95);
 
-      // Sidebar Content (All Arabic)
       const bb = getBoundingBox();
       const client = document.getElementById('clientName').value.trim() || 'عميل الورشة';
       const mat = document.getElementById('materialType').value.trim() || 'حديد / معدن';
@@ -1131,18 +963,17 @@ EOF
       pCtx.fillStyle = '#0f172a';
       pCtx.font = 'bold 20px Tahoma, Arial, sans-serif';
       const specs = [
-        `اسم الورشة: Helal HG`,
-        `العميل / الطلب: ${client}`,
-        `نوع الخامة: ${mat}`,
-        `الأبعاد الكلية: ${bb.w.toFixed(1)} × ${bb.h.toFixed(1)} مم`,
-        `إجمالي عدد العناصر: ${entities.length} عنصر`
+        'اسم الورشة: Helal HG',
+        'العميل / الطلب: ' + client,
+        'نوع الخامة: ' + mat,
+        'الأبعاد الكلية: ' + bb.w.toFixed(1) + ' × ' + bb.h.toFixed(1) + ' مم',
+        'إجمالي عدد العناصر: ' + entities.length + ' عنصر'
       ];
       specs.forEach(line => {
         pCtx.fillText(line, rightMargin, sy);
         sy += 34;
       });
 
-      // Divider
       sy += 10;
       pCtx.strokeStyle = '#cbd5e1';
       pCtx.lineWidth = 2;
@@ -1156,13 +987,12 @@ EOF
       pCtx.fillText('جدول تفاصيل ومقاسات العناصر', rightMargin, sy);
       sy += 38;
 
-      // Group Breakdown in Arabic
       const map = new Map();
       let totalCut = 0;
       entities.forEach(e => {
         const len = getEntityLength(e);
         if (e.layer !== 'CENTER') totalCut += len;
-        const lbl = e.label || (e.type === 'CIRCLE' ? `دائرة قطر ${(e.r*2).toFixed(1)} مم` : 'خط مستقيم');
+        const lbl = e.label || (e.type === 'CIRCLE' ? ('دائرة قطر ' + (e.r * 2).toFixed(1) + ' مم') : 'خط مستقيم');
         if (!map.has(lbl)) map.set(lbl, { count: 0, len: 0 });
         const it = map.get(lbl);
         it.count += 1;
@@ -1176,17 +1006,15 @@ EOF
         pCtx.fillStyle = itemIdx % 2 === 0 ? '#f8fafc' : '#ffffff';
         pCtx.fillRect(sideX + 14, sy - 24, (pdfW - 36) - sideX - 28, 34);
         pCtx.fillStyle = '#0f172a';
-        pCtx.fillText(`• ${lbl}  [العدد: ${info.count}]`, rightMargin, sy);
+        pCtx.fillText('• ' + lbl + '  [العدد: ' + info.count + ']', rightMargin, sy);
         sy += 36;
         itemIdx++;
       });
 
-      // Total Cut Length Footer in Sidebar
       pCtx.fillStyle = '#065f46';
       pCtx.font = 'bold 21px Tahoma, Arial, sans-serif';
-      pCtx.fillText(`إجمالي طول القص: ${(totalCut / 1000).toFixed(2)} متر`, rightMargin, pdfH - 62);
+      pCtx.fillText('إجمالي طول القص: ' + (totalCut / 1000).toFixed(2) + ' متر', rightMargin, pdfH - 62);
 
-      // ================= DRAWING AREA WITH DIMENSION LINES & LABELS =================
       const drawLeft = 90, drawTop = 185;
       const drawW = sideX - 160, drawH = pdfH - 310;
       const scale = Math.min(drawW / Math.max(bb.w, 1), drawH / Math.max(bb.h, 1));
@@ -1198,7 +1026,6 @@ EOF
       const toX = x => centerX + (x - cx) * scale;
       const toY = y => centerY - (y - cy) * scale;
 
-      // Light Engineering Grid inside Drawing Area
       pCtx.strokeStyle = '#f1f5f9';
       pCtx.lineWidth = 1.5;
       for (let gx = 60; gx < sideX - 20; gx += 40) {
@@ -1208,7 +1035,6 @@ EOF
         pCtx.beginPath(); pCtx.moveTo(50, gy); pCtx.lineTo(sideX - 20, gy); pCtx.stroke();
       }
 
-      // Draw All Geometry Entities
       entities.forEach(e => {
         pCtx.beginPath();
         if (e.layer === 'CENTER') {
@@ -1237,13 +1063,12 @@ EOF
       });
       pCtx.setLineDash([]);
 
-      // Draw Detailed Part Dimensions Directly on the Blueprint
       pCtx.direction = 'ltr';
       pCtx.textAlign = 'center';
       pCtx.font = 'bold 20px Tahoma, Arial, sans-serif';
 
       entities.forEach(e => {
-        const label = e.dimText || (e.type === 'CIRCLE' && e.r * scale > 35 ? `Ø ${(e.r * 2).toFixed(1)} mm` : null);
+        const label = e.dimText || (e.type === 'CIRCLE' && e.r * scale > 35 ? ('Ø ' + (e.r * 2).toFixed(1) + ' mm') : null);
         if (!label) return;
 
         let lx = 0, ly = 0;
@@ -1253,7 +1078,6 @@ EOF
         } else if (e.type === 'CIRCLE' || e.type === 'ARC') {
           lx = toX(e.cx);
           ly = toY(e.cy) - (e.r * scale) - 12;
-          // Draw center crosshair on large circles
           if (e.r * scale > 25) {
             pCtx.strokeStyle = '#94a3b8';
             pCtx.lineWidth = 1.5;
@@ -1264,7 +1088,6 @@ EOF
           }
         }
 
-        // Badge background behind dimension text so it's crystal clear
         const textW = pCtx.measureText(label).width + 14;
         pCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
         pCtx.fillRect(lx - textW / 2, ly - 18, textW, 24);
@@ -1276,15 +1099,13 @@ EOF
         pCtx.fillText(label, lx, ly);
       });
 
-      // Overall Outer Dimension Lines (Top Width & Left Height Arrows)
       const minSX = toX(bb.minX), maxSX = toX(bb.maxX);
-      const minSY = toY(bb.maxY), maxSY = toY(bb.minY); // screen Y inverted
+      const minSY = toY(bb.maxY), maxSY = toY(bb.minY);
 
       pCtx.strokeStyle = '#dc2626';
       pCtx.fillStyle = '#dc2626';
       pCtx.lineWidth = 2;
 
-      // Top Horizontal Overall Width Line
       const dimTopY = Math.max(158, minSY - 38);
       pCtx.beginPath();
       pCtx.moveTo(minSX, minSY - 6); pCtx.lineTo(minSX, dimTopY - 6);
@@ -1293,14 +1114,13 @@ EOF
       pCtx.stroke();
       pCtx.direction = 'rtl';
       pCtx.font = 'bold 21px Tahoma, Arial, sans-serif';
-      const wLabel = `العرض الكلي: ${bb.w.toFixed(1)} مم`;
+      const wLabel = 'العرض الكلي: ' + bb.w.toFixed(1) + ' مم';
       const wBox = pCtx.measureText(wLabel).width + 16;
       pCtx.fillStyle = '#ffffff';
-      pCtx.fillRect((minSX + maxSX)/2 - wBox/2, dimTopY - 16, wBox, 24);
+      pCtx.fillRect((minSX + maxSX) / 2 - wBox / 2, dimTopY - 16, wBox, 24);
       pCtx.fillStyle = '#dc2626';
-      pCtx.fillText(wLabel, (minSX + maxSX)/2, dimTopY + 4);
+      pCtx.fillText(wLabel, (minSX + maxSX) / 2, dimTopY + 4);
 
-      // Left Vertical Overall Height Line
       const dimLeftX = Math.max(62, minSX - 38);
       pCtx.beginPath();
       pCtx.moveTo(minSX - 6, minSY); pCtx.lineTo(dimLeftX - 6, minSY);
@@ -1311,19 +1131,17 @@ EOF
       pCtx.save();
       pCtx.translate(dimLeftX - 10, (minSY + maxSY) / 2);
       pCtx.rotate(-Math.PI / 2);
-      const hLabel = `الارتفاع الكلي: ${bb.h.toFixed(1)} مم`;
+      const hLabel = 'الارتفاع الكلي: ' + bb.h.toFixed(1) + ' مم';
       pCtx.fillStyle = '#dc2626';
       pCtx.fillText(hLabel, 0, 0);
       pCtx.restore();
 
-      // Bottom Arabic Footer Note
       pCtx.direction = 'rtl';
       pCtx.textAlign = 'right';
       pCtx.fillStyle = '#334155';
       pCtx.font = 'bold 20px Tahoma, Arial, sans-serif';
-      pCtx.fillText(`ملخص المقاسات: العرض = ${bb.w.toFixed(1)} مم  |  الارتفاع / القطر = ${bb.h.toFixed(1)} مم  |  تصميم وتنفيذ: ورشة Helal HG`, sideX - 30, pdfH - 58);
+      pCtx.fillText('ملخص المقاسات: العرض = ' + bb.w.toFixed(1) + ' مم  |  الارتفاع / القطر = ' + bb.h.toFixed(1) + ' مم  |  تصميم وتنفيذ: ورشة Helal HG', sideX - 30, pdfH - 58);
 
-      // Convert High-Res Canvas to JPEG Binary and Wrap in Valid PDF 1.4
       const dataUrl = offCanvas.toDataURL('image/jpeg', 0.92);
       const base64Img = dataUrl.split(',')[1];
       const rawBin = atob(base64Img);
@@ -1345,49 +1163,32 @@ EOF
         byteLen += b.length;
       };
 
-      pushStr('%PDF-1.4
-');
+      pushStr('%PDF-1.4' + NL);
       offsets.push(byteLen);
-      pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-');
+      pushStr('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj' + NL);
       offsets.push(byteLen);
-      pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-');
+      pushStr('2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj' + NL);
       offsets.push(byteLen);
-      pushStr('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >> endobj
-');
+      pushStr('3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >> endobj' + NL);
 
-      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q
-';
+      const contentStream = 'q 842 0 0 595 0 0 cm /Im0 Do Q' + NL;
       offsets.push(byteLen);
-      pushStr(`4 0 obj << /Length ${contentStream.length} >> stream
-${contentStream}endstream endobj
-`);
+      pushStr('4 0 obj << /Length ' + contentStream.length + ' >> stream' + NL + contentStream + 'endstream endobj' + NL);
 
       offsets.push(byteLen);
-      pushStr(`5 0 obj << /Type /XObject /Subtype /Image /Width ${pdfW} /Height ${pdfH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >> stream
-`);
+      pushStr('5 0 obj << /Type /XObject /Subtype /Image /Width ' + pdfW + ' /Height ' + pdfH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgBytes.length + ' >> stream' + NL);
       pushBytes(imgBytes);
-      pushStr('
-endstream endobj
-');
+      pushStr(NL + 'endstream endobj' + NL);
 
       const xrefStart = byteLen;
-      pushStr(`xref
-0 ${offsets.length}
-0000000000 65535 f 
-`);
+      pushStr('xref' + NL + '0 ' + offsets.length + NL + '0000000000 65535 f ' + NL);
       for (let i = 1; i < offsets.length; i++) {
-        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n 
-');
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n ' + NL);
       }
-      pushStr(`trailer << /Size ${offsets.length} /Root 1 0 R >>
-startxref
-${xrefStart}
-%%EOF`);
+      pushStr('trailer << /Size ' + offsets.length + ' /Root 1 0 R >>' + NL + 'startxref' + NL + xrefStart + NL + '%%EOF');
 
       const pdfBlob = new Blob(parts, { type: 'application/pdf' });
-      const uniqueName = `Helal_HG_Blueprint_${Date.now()}.pdf`;
+      const uniqueName = 'Helal_HG_Blueprint_' + Date.now() + '.pdf';
       saveFileNativeOrWeb(uniqueName, pdfBlob);
     }
   </script>
