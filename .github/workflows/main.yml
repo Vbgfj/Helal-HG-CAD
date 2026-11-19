@@ -1,0 +1,50 @@
+name: Build Offline APK
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v3
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-size: 18
+
+    - name: Install Android SDK & Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Install Web Dependencies
+      run: |
+        npm install
+        npm install -g @capacitor/cli
+
+    - name: Initialize Android Platform
+      run: |
+        npx cap add android
+
+    - name: Copy App Assets & Icon
+      run: |
+        # نسخ الأيقونة وتوزيعها على مجلدات أندرويد لـ Splash و Launcher
+        # (يمكن لـ capacitor/assets توليدها تلقائياً، أو نضعها يدوياً)
+        npx cap sync
+
+    - name: Build Android APK (Debug Mode)
+      run: |
+        cd android
+        ./gradlew assembleDebug
+
+    - name: Upload APK as Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: Helal-HG-Offline.apk
+        path: android/app/build/outputs/apk/debug/app-debug.apk
