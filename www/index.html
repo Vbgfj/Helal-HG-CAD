@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1120" />
+    <title>Helal HG | استوديو خراطة المعادن و CNC (Offline)</title>
+    <style>
+        /* ==================== OFFLINE-FIRST DESIGN TOKENS ==================== */
+        :root {
+            --bg-main: #0b1120;
+            --bg-panel: #111827;
+            --bg-card: #1e293b;
+            --bg-card-hover: #283548;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --accent: #0284c7;
+            --accent-light: #38bdf8;
+            --emerald: #059669;
+            --emerald-light: #34d399;
+            --rose: #e11d48;
+            --rose-light: #fda4af;
+            --amber: #f59e0b;
+            --font-sans: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+            --font-mono: 'Consolas', 'Courier New', ui-monospace, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            transition: background 0.18s, transform 0.12s, border-color 0.18s, color 0.18s;
+        }
+        button:active { transform: scale(0.97); }
+
+        .hidden { display: none !important; }
+        .mono { font-family: var(--font-mono); }
+
+        /* ==================== HEADER BAR ==================== */
+        header {
+            height: 56px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+            z-index: 30;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+        .brand-title h1 span { color: var(--accent-light); }
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .offline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 99px;
+            background: rgba(5, 150, 105, 0.2);
+            color: var(--emerald-light);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .quick-actions {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background: rgba(11, 17, 32, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .qa-btn {
+            height: 30px;
+            padding: 0 8px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .qa-btn:hover { background: var(--bg-card); color: #fff; }
+        .qa-btn.snap-on { background: rgba(56, 189, 248, 0.18); color: var(--accent-light); }
+        .qa-btn.danger:hover { background: rgba(225, 29, 72, 0.2); color: #fb7185; }
+        .v-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+
+        .export-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-export {
+            height: 36px;
+            padding: 0 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #fff;
+        }
+        .btn-pdf { background: #e11d48; box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25); }
+        .btn-pdf:hover { background: #f43f5e; }
+        .btn-svg { background: var(--bg-card); border: 1px solid var(--border); color: #e2e8f0; }
+        .btn-svg:hover { background: var(--bg-card-hover); }
+        .btn-dxf { background: #059669; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25); }
+        .btn-dxf:hover { background: #10b981; }
+
+        /* ==================== WORKSPACE & SIDEBAR ==================== */
+        .workspace {
+            flex: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        aside#sidebar {
+            position: fixed;
+            top: 56px;
+            bottom: 0;
+            right: 0;
+            width: 320px;
+            max-width: 90vw;
+            background: var(--bg-panel);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 25;
+            transition: transform 0.26s ease;
+            transform: translateX(0);
+        }
+        aside#sidebar.closed {
+            transform: translateX(100%);
+        }
+
+        .tabs-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .tab-btn {
+            padding: 10px 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn:hover { color: #e2e8f0; }
+        .tab-btn.active {
+            color: var(--accent-light);
+            border-bottom-color: var(--accent-light);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        .sidebar-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, rgba(12, 74, 110, 0.55), rgba(49, 46, 129, 0.35));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .info-banner-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-light);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .info-banner p {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        .sub-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        textarea, input[type="number"], input[type="text"], select {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 13px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        textarea:focus, input:focus, select:focus {
+            border-color: var(--accent-light);
+        }
+        textarea { resize: none; line-height: 1.6; }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .col-span-2 { grid-column: span 2; }
+
+        .mode-radio {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .mode-radio label { cursor: pointer; }
+        .mode-radio input { display: none; }
+        .mode-pill {
+            text-align: center;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .mode-radio input:checked + .mode-pill {
+            border-color: var(--accent-light);
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 11px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+        }
+        .btn-primary:hover { filter: brightness(1.08); }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-secondary:hover { background: var(--bg-card-hover); }
+
+        .btn-danger-outline {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(136, 19, 55, 0.45);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: var(--rose-light);
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .summary-box {
+            background: rgba(6, 78, 59, 0.35);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 11.5px;
+            color: #a7f3d0;
+            line-height: 1.6;
+        }
+
+        .example-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+        .example-btn {
+            text-align: right;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .example-btn:hover { background: var(--bg-card); border-color: var(--accent-light); }
+        .example-btn.featured {
+            background: rgba(12, 74, 110, 0.45);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+        }
+
+        .tpl-note {
+            font-size: 11.5px;
+            color: #7dd3fc;
+            background: rgba(12, 74, 110, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 9px 10px;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        /* ==================== CANVAS WORKSPACE ==================== */
+        main.canvas-area {
+            flex: 1;
+            position: relative;
+            background: var(--bg-main);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .floating-toolbar {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(17, 24, 39, 0.94);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 5px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        }
+        .tool-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tool-btn:hover { background: var(--bg-card); color: #fff; }
+        .tool-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(2, 132, 199, 0.5);
+        }
+
+        /* Mobile Quick Zoom/Undo Floating Controls */
+        .mobile-quick-bar {
+            position: absolute;
+            top: 62px;
+            left: 10px;
+            z-index: 11;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+        }
+        .mobile-quick-bar button {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .mobile-quick-bar button:hover { background: var(--bg-card); color: #fff; }
+
+        canvas#cadCanvas {
+            width: 100%;
+            flex: 1;
+            display: block;
+            touch-action: none;
+        }
+
+        /* ==================== BREAKDOWN PANEL ==================== */
+        #breakdownPanel {
+            position: absolute;
+            bottom: 40px;
+            right: 10px;
+            z-index: 12;
+            width: 280px;
+            max-width: calc(100vw - 20px);
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+        }
+        .bd-header {
+            padding: 9px 12px;
+            background: rgba(30, 41, 59, 0.85);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .bd-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .bd-badge {
+            padding: 1px 7px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-light);
+            font-size: 10px;
+            font-weight: 700;
+        }
+        #breakdownBody {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bd-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 10px;
+            background: rgba(11, 17, 32, 0.85);
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            cursor: pointer;
+        }
+        .bd-row:hover { background: var(--bg-card); }
+        .bd-row.highlighted {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--amber);
+            color: #fef3c7;
+        }
+        .bd-row-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .bd-name {
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .bd-spec {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+        .bd-count {
+            padding: 2px 7px;
+            border-radius: 7px;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent-light);
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .bd-footer {
+            padding: 7px 12px;
+            background: rgba(11, 17, 32, 0.9);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* ==================== STATUS BAR ==================== */
+        .status-bar {
+            height: 32px;
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            z-index: 12;
+        }
+        .status-left { display: flex; align-items: center; gap: 10px; }
+        .unit-tag {
+            padding: 1px 6px;
+            border-radius: 5px;
+            background: var(--bg-card);
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+
+        /* ==================== SAVED & LAYERS CARDS ==================== */
+        .list-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+        }
+        .chip-btn {
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .chip-on { background: rgba(56, 189, 248, 0.2); color: var(--accent-light); }
+        .chip-off { background: #1e293b; color: var(--text-dim); }
+        .chip-del { background: rgba(225, 29, 72, 0.18); color: #fb7185; }
+
+        /* ==================== LOADING & TOAST ==================== */
+        #loadingOverlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 17, 32, 0.82);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 4px solid rgba(56, 189, 248, 0.25);
+            border-top-color: var(--accent-light);
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #toastContainer {
+            position: fixed;
+            bottom: 44px;
+            left: 14px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            padding: 10px 14px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: rgba(17, 24, 39, 0.96);
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.3s;
+        }
+        .toast.success { border-color: rgba(16, 185, 129, 0.55); color: #a7f3d0; background: rgba(6, 78, 59, 0.95); }
+        .toast.error { border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; background: rgba(136, 19, 55, 0.95); }
+        .toast.info { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
+
+        /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+        @media (min-width: 640px) {
+            .brand-sub { display: flex; }
+        }
+        @media (min-width: 900px) {
+            .quick-actions { display: flex; }
+            .mobile-quick-bar { display: none; }
+        }
+        @media (min-width: 1024px) {
+            .menu-btn { display: none; }
+            aside#sidebar {
+                position: static;
+                width: 350px;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <header>
+        <div class="brand-wrap">
+            <button class="menu-btn" onclick="cadApp.toggleSidebar()" title="القائمة">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="brand-logo">HG</div>
+            <div class="brand-title">
+                <h1>Helal <span>HG</span></h1>
+                <div class="brand-sub">
+                    <span>خراطة المعادن و CNC</span>
+                    <span class="offline-pill">● أوفلاين</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Quick Actions -->
+        <div class="quick-actions">
+            <button class="qa-btn" onclick="cadApp.undo()" title="تراجع">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+            <button class="qa-btn" onclick="cadApp.redo()" title="إعادة">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+            </button>
+            <div class="v-sep"></div>
+            <button class="qa-btn" onclick="cadApp.zoomIn()" title="تكبير">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <button class="qa-btn" onclick="cadApp.zoomOut()" title="تصغير">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <button class="qa-btn" style="color:var(--accent-light)" onclick="cadApp.zoomFit()" title="ملاءمة">ملاءمة</button>
+            <div class="v-sep"></div>
+            <button id="btnSnapToggle" class="qa-btn snap-on" onclick="cadApp.toggleSnap()" title="مغناطيسية الشبكة">Snap</button>
+            <button class="qa-btn danger" onclick="cadApp.deleteSelected()" title="حذف المحدد">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+        </div>
+
+        <!-- Exports -->
+        <div class="export-group">
+            <button class="btn-export btn-pdf" onclick="cadApp.exportPDF()" title="تصدير لوحة هندسية PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>PDF</span>
+            </button>
+            <button class="btn-export btn-svg" onclick="cadApp.exportSVG()" title="تصدير SVG">
+                <span>SVG</span>
+            </button>
+            <button class="btn-export btn-dxf" onclick="cadApp.exportDXF()" title="تصدير DXF للماكينة">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>DXF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="workspace">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar">
+            <div class="tabs-bar">
+                <button onclick="cadApp.switchTab('ai')" id="tab-ai" class="tab-btn active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                    <span>بالوصف</span>
+                </button>
+                <button onclick="cadApp.switchTab('templates')" id="tab-templates" class="tab-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+                    <span>قوالب</span>
+                </button>
+                <button onclick="cadApp.switchTab('saved')" id="tab-saved" class="tab-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    <span>المحفوظات</span>
+                </button>
+                <button onclick="cadApp.switchTab('layers')" id="tab-layers" class="tab-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    <span>الطبقات</span>
+                </button>
+            </div>
+
+            <div class="sidebar-body">
+
+                <!-- TAB 1: PROMPT DESIGNER -->
+                <div id="panel-ai" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="info-banner">
+                        <div class="info-banner-title">
+                            <span>ارسم أي قطعة خراطة بالوصف (أوفلاين)</span>
+                        </div>
+                        <p>اكتب وصف القطعة (عمود مدرج، جلبة، فلانشة، مجرى خابور، ترس...) والمقاسات بالمللي أو السنتي وسأرسمها هندسياً فوراً بدون الحاجة لإنترنت.</p>
+                    </div>
+
+                    <div>
+                        <label class="field-label">وصف الرسم الهندسي والمقاسات:</label>
+                        <textarea id="aiPrompt" rows="4" placeholder="مثال: فلانشة قطر خارجي 40 سنتيمتر والداخلي 25 سنتيمتر وفي النصف كل 4 سنتي خرم..."></textarea>
+                    </div>
+
+                    <div class="mode-radio">
+                        <label>
+                            <input type="radio" name="genMode" value="replace" checked />
+                            <div class="mode-pill">رسم جديد (استبدال)</div>
+                        </label>
+                        <label>
+                            <input type="radio" name="genMode" value="append" />
+                            <div class="mode-pill">إضافة فوق الحالي</div>
+                        </label>
+                    </div>
+
+                    <button class="btn-primary" onclick="cadApp.generateFromPrompt()">
+                        <span>توليد الرسم الهندسي</span>
+                    </button>
+
+                    <div id="aiSummaryBox" class="summary-box hidden"></div>
+
+                    <div class="example-list">
+                        <span class="sub-label" style="font-weight:700;">أمثلة جاهزة لورشة الخراطة:</span>
+                        <button class="example-btn featured" onclick="cadApp.useExample('فلانشة قطر خارجي 40 سنتيمتر والداخلي 25 سنتيمتر وفي النصف كل 4 سنتي خرم قطر 12 مللي')">
+                            <span>● فلانشة 40 سم / 25 سم وكل 4 سم خرم</span>
+                        </button>
+                        <button class="example-btn" onclick="cadApp.useExample('عمود خراطة مدرج 3 درجات: الدرجة الأولى قطر 40 مللي بطول 60 مللي، والوسطى قطر 65 مللي بطول 120 مللي، والأخيرة قطر 35 مللي بطول 60 مللي')">
+                            <span>● عمود خراطة مدرج 3 درجات بطول 240mm</span>
+                        </button>
+                        <button class="example-btn" onclick="cadApp.useExample('صرة معدن قطر خارجي 120 مللي وقطر داخلي 40 مللي مع مجرى خابور عرض 12 مللي وعمق 5 مللي و 4 ثقوب مسامير قطر 10 مللي')">
+                            <span>● صرة معدن 120mm بمجرى خابور و 4 مسامير</span>
+                        </button>
+                        <button class="example-btn" onclick="cadApp.useExample('جلبة بشفة قطر الشفة 100 مللي وسمك الشفة 15 مللي وقطر الجسم 70 مللي والداخلي 40 مللي والطول الكلي 80 مللي')">
+                            <span>● مقطع جلبة بشفة (Bushing) مع خط محور</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: LATHE & CNC TEMPLATES -->
+                <div id="panel-templates" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <label class="field-label">اختر قالب الخراطة أو CNC الجاهز:</label>
+                        <select id="templateSelector" onchange="cadApp.switchTemplate()">
+                            <option value="shaft">عمود خراطة مدرج (Stepped Shaft)</option>
+                            <option value="bushing">جلبة بشفة — مقطع (Flanged Bushing)</option>
+                            <option value="keyway">صرة بمجرى خابور (Hub & Keyway)</option>
+                            <option value="flange">فلانشة بمسامير (Bolt Flange)</option>
+                            <option value="gear">ترس ميكانيكي (Spur Gear)</option>
+                            <option value="cone">إفراد المخروط (Cone Flat Pattern)</option>
+                            <option value="grid">شبكة التخريم (Perforated Plate)</option>
+                            <option value="plate">لوحة تثبيت بزوايا دائرية (Mounting Plate)</option>
+                        </select>
+                    </div>
+
+                    <!-- Shaft -->
+                    <div id="tpl-shaft" class="tpl-section" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">مقطع عمود خراطة 3 درجات بوحدة <b>المليمتر (mm)</b> مع خط المحور والشطفة.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">قطر الدرجة 1 (D1)</label><input id="sh_d1" type="number" value="40" class="mono"></div>
+                            <div><label class="sub-label">طول الدرجة 1 (L1)</label><input id="sh_l1" type="number" value="60" class="mono"></div>
+                            <div><label class="sub-label">قطر الدرجة 2 (D2)</label><input id="sh_d2" type="number" value="70" class="mono"></div>
+                            <div><label class="sub-label">طول الدرجة 2 (L2)</label><input id="sh_l2" type="number" value="110" class="mono"></div>
+                            <div><label class="sub-label">قطر الدرجة 3 (D3)</label><input id="sh_d3" type="number" value="35" class="mono"></div>
+                            <div><label class="sub-label">طول الدرجة 3 (L3)</label><input id="sh_l3" type="number" value="55" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">شطفة الأطراف 45° (Chamfer mm)</label><input id="sh_ch" type="number" value="3" min="0" step="0.5" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bushing -->
+                    <div id="tpl-bushing" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">رسم مقطع جلبة خراطة بشفة مع الثقب الداخلي وخط المحور <b>(mm)</b>.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">قطر الشفة الخارجي</label><input id="bu_fod" type="number" value="110" class="mono"></div>
+                            <div><label class="sub-label">سمك الشفة</label><input id="bu_fl" type="number" value="18" class="mono"></div>
+                            <div><label class="sub-label">قطر جسم الجلبة (OD)</label><input id="bu_od" type="number" value="75" class="mono"></div>
+                            <div><label class="sub-label">قطر الثقب الداخلي (ID)</label><input id="bu_id" type="number" value="45" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">الطول الكلي للجلبة (Total L)</label><input id="bu_l" type="number" value="90" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Keyway -->
+                    <div id="tpl-keyway" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">مسقط أمامي لصرة أو فلانشة مع مجرى خابور (Keyway) وثقوب مسامير.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">القطر الخارجي (OD)</label><input id="kw_od" type="number" value="140" class="mono"></div>
+                            <div><label class="sub-label">قطر ثقب العمود (Bore)</label><input id="kw_id" type="number" value="45" class="mono"></div>
+                            <div><label class="sub-label">عرض مجرى الخابور (W)</label><input id="kw_w" type="number" value="14" step="0.5" class="mono"></div>
+                            <div><label class="sub-label">عمق مجرى الخابور (T)</label><input id="kw_d" type="number" value="5.5" step="0.5" class="mono"></div>
+                            <div><label class="sub-label">عدد ثقوب المسامير</label><input id="kw_bolts" type="number" value="4" min="0" max="24" class="mono"></div>
+                            <div><label class="sub-label">قطر ثقب المسمار</label><input id="kw_bdia" type="number" value="12" step="0.5" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Flange -->
+                    <div id="tpl-flange" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">فلانشة دائرية بوحدة <b>المليمتر (mm)</b> مع توزيع تلقائي للثقوب.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">القطر الخارجي (OD)</label><input id="fl_od" type="number" value="400" class="mono"></div>
+                            <div><label class="sub-label">القطر الداخلي (ID)</label><input id="fl_id" type="number" value="250" class="mono"></div>
+                            <div><label class="sub-label">عدد الثقوب (0 للمسافة)</label><input id="fl_count" type="number" value="0" min="0" class="mono"></div>
+                            <div><label class="sub-label">المسافة بين الثقوب (mm)</label><input id="fl_spacing" type="number" value="40" min="5" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">قطر ثقب المسمار (mm)</label><input id="fl_hdia" type="number" value="12" step="0.5" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Gear -->
+                    <div id="tpl-gear" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">ترس ميكانيكي (Spur Gear) بأسنان هندسية دقيقة.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">عدد الأسنان (Z)</label><input id="gr_teeth" type="number" value="20" min="6" max="100" class="mono"></div>
+                            <div><label class="sub-label">الموديول (Module mm)</label><input id="gr_mod" type="number" value="5" step="0.5" min="1" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">قطر ثقب المحور (Bore mm)</label><input id="gr_bore" type="number" value="25" min="0" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cone -->
+                    <div id="tpl-cone" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">إفراد المخروط المعدني بوحدة <b>المليمتر (mm)</b>.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">الارتفاع (H mm)</label><input id="cn_h" type="number" value="300" class="mono"></div>
+                            <div><label class="sub-label">القطر الكبير (D1 mm)</label><input id="cn_d1" type="number" value="200" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">القطر الصغير (D2 mm)</label><input id="cn_d2" type="number" value="100" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Grid -->
+                    <div id="tpl-grid" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">شبكة تخريم CNC منتظمة بوحدة <b>المليمتر (mm)</b>.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">عرض اللوح (X)</label><input id="gd_w" type="number" value="400" class="mono"></div>
+                            <div><label class="sub-label">طول اللوح (Y)</label><input id="gd_h" type="number" value="300" class="mono"></div>
+                            <div><label class="sub-label">الهامش من الأطراف</label><input id="gd_m" type="number" value="30" class="mono"></div>
+                            <div><label class="sub-label">قطر الثقب</label><input id="gd_d" type="number" value="12" step="0.5" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">المسافة الصافية بين الثقوب</label><input id="gd_g" type="number" value="15" step="0.5" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <!-- Plate -->
+                    <div id="tpl-plate" class="tpl-section hidden" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="tpl-note">لوحة تثبيت بزوايا دائرية و 4 ثقوب أركان مع ثقب وسطي اختياري.</div>
+                        <div class="grid-2">
+                            <div><label class="sub-label">العرض (W mm)</label><input id="pl_w" type="number" value="200" class="mono"></div>
+                            <div><label class="sub-label">الارتفاع (H mm)</label><input id="pl_h" type="number" value="140" class="mono"></div>
+                            <div><label class="sub-label">نصف قطر الزاوية (R)</label><input id="pl_r" type="number" value="15" class="mono"></div>
+                            <div><label class="sub-label">قطر ثقوب الأركان</label><input id="pl_hd" type="number" value="10" class="mono"></div>
+                            <div class="col-span-2"><label class="sub-label">قطر الفتحة الوسطى (0 بدون)</label><input id="pl_cd" type="number" value="50" class="mono"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="cadApp.applyTemplate()">تطبيق ورسم القالب</button>
+                </div>
+
+                <!-- TAB 3: OFFLINE SAVED PROJECTS -->
+                <div id="panel-saved" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="info-banner">
+                        <div class="info-banner-title">حفظ التصميمات على الهاتف (Offline)</div>
+                        <p>احفظ رسمات الورشة والعملاء محلياً على ذاكرة الهاتف للرجوع إليها أو تعديلها وتصديرها في أي وقت بدون إنترنت.</p>
+                    </div>
+
+                    <div>
+                        <label class="field-label">اسم التصميم أو العميل:</label>
+                        <input id="saveProjectName" type="text" placeholder="مثال: عمود طلمبة - الحاج محمود" />
+                    </div>
+                    <button class="btn-primary" onclick="cadApp.saveCurrentProject()">حفظ التصميم الحالي على الهاتف</button>
+
+                    <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+                        <span class="sub-label" style="font-weight:700;">التصميمات المحفوظة:</span>
+                        <div id="savedProjectsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: LAYERS -->
+                <div id="panel-layers" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <label class="field-label">طبقة الرسم النشطة (للرسم اليدوي):</label>
+                        <select id="activeLayerSelect" onchange="cadApp.activeLayer = this.value">
+                            <option value="OUTLINE">OUTLINE — قطع خارجي (أبيض)</option>
+                            <option value="HOLES">HOLES — تخريم داخلي (أحمر)</option>
+                            <option value="ENGRAVE">ENGRAVE — نقش وحفر (سماوي)</option>
+                            <option value="CENTER">CENTER — محور تماثل (أصفر)</option>
+                        </select>
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <span class="sub-label" style="font-weight:700;">إظهار / إخفاء الطبقات:</span>
+                        <div id="layersList" style="display:flex;flex-direction:column;gap:7px;"></div>
+                    </div>
+
+                    <div style="border-top:1px solid var(--border);padding-top:12px;">
+                        <button class="btn-danger-outline" onclick="cadApp.clearCanvas()">مسح اللوحة بالكامل</button>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- CANVAS WORKSPACE -->
+        <main class="canvas-area">
+            <!-- Floating Drawing Tools -->
+            <div class="floating-toolbar">
+                <button onclick="cadApp.setTool('select')" id="tool-select" class="tool-btn active" title="تحديد / تحريك">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+                </button>
+                <button onclick="cadApp.setTool('pan')" id="tool-pan" class="tool-btn" title="تحريك اللوحة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.7-2.4L3.1 15a2 2 0 0 1 2.8-2.8L8 14"/></svg>
+                </button>
+                <div class="v-sep"></div>
+                <button onclick="cadApp.setTool('line')" id="tool-line" class="tool-btn" title="رسم خط">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+                </button>
+                <button onclick="cadApp.setTool('rect')" id="tool-rect" class="tool-btn" title="رسم مستطيل">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/></svg>
+                </button>
+                <button onclick="cadApp.setTool('circle')" id="tool-circle" class="tool-btn" title="رسم دائرة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+                </button>
+                <button onclick="cadApp.setTool('measure')" id="tool-measure" class="tool-btn" title="قياس المسافة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Floating Quick Bar -->
+            <div class="mobile-quick-bar">
+                <button onclick="cadApp.zoomIn()" title="تكبير">+</button>
+                <button onclick="cadApp.zoomOut()" title="تصغير">−</button>
+                <button onclick="cadApp.zoomFit()" style="color:var(--accent-light)" title="ملاءمة">⊡</button>
+                <button onclick="cadApp.undo()" title="تراجع">↶</button>
+                <button onclick="cadApp.deleteSelected()" style="color:#fb7185" title="حذف">✕</button>
+            </div>
+
+            <canvas id="cadCanvas"></canvas>
+
+            <!-- Elements Breakdown Floating Panel -->
+            <div id="breakdownPanel">
+                <div class="bd-header" onclick="cadApp.toggleBreakdown()">
+                    <div class="bd-title">
+                        <span>تفاصيل عناصر الرسم</span>
+                        <span id="breakdownTotalBadge" class="bd-badge mono">0</span>
+                    </div>
+                    <span id="breakdownChevron" style="font-size:12px;color:var(--text-muted);transition:transform 0.2s;">▼</span>
+                </div>
+                <div id="breakdownBody">
+                    <div style="text-align:center;font-size:11.5px;color:var(--text-dim);padding:14px 0;">لا توجد عناصر بعد</div>
+                </div>
+                <div id="breakdownFooter" class="bd-footer">
+                    <span>إجمالي طول القص:</span>
+                    <span id="totalCutLength" class="mono" style="font-weight:800;color:var(--emerald-light);">0 mm</span>
+                </div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="status-bar">
+                <div class="status-left mono">
+                    <span id="coordDisplay" style="color:var(--accent-light);font-weight:700;">X: 0.0  Y: 0.0 mm</span>
+                    <span id="dimDisplay" style="color:#cbd5e1;">الأبعاد: 0 × 0 mm</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span id="activeToolHint" style="display:none;"></span>
+                    <span class="unit-tag mono">mm</span>
+                </div>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="hidden">
+                <div class="spinner"></div>
+                <p style="font-size:13px;font-weight:700;color:var(--accent-light);">جاري الحساب الهندسي وتوليد الرسم...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toastContainer"></div>
+
+    <!-- ==================== OFFLINE APPLICATION ENGINE ==================== -->
+    <script>
+        const STORAGE_AUTOSAVE_KEY = 'helal_hg_autosave_v1';
+        const STORAGE_PROJECTS_KEY = 'helal_hg_projects_v1';
+
+        const cadApp = {
+            canvas: null,
+            ctx: null,
+            entities: [],
+            currentDesignName: 'عمود خراطة مدرج',
+            history: [],
+            historyIndex: -1,
+            selectedIndex: -1,
+            highlightedGroupKey: null,
+            breakdownCollapsed: false,
+
+            view: { offsetX: 0, offsetY: 0, scale: 1.5 },
+
+            layers: {
+                OUTLINE: { name: 'قطع خارجي (OUTLINE)', color: '#f8fafc', dxfColor: 7, visible: true },
+                HOLES:   { name: 'تخريم داخلي (HOLES)', color: '#f43f5e', dxfColor: 1, visible: true },
+                ENGRAVE: { name: 'نقش وحفر (ENGRAVE)', color: '#38bdf8', dxfColor: 5, visible: true },
+                CENTER:  { name: 'محور تماثل (CENTER)', color: '#f59e0b', dxfColor: 2, visible: true }
+            },
+            activeLayer: 'OUTLINE',
+
+            tool: 'select',
+            snapEnabled: true,
+            snapSize: 5,
+            isDragging: false,
+            dragStartScreen: null,
+            dragStartWorld: null,
+            tempEndWorld: null,
+            pinchStartDist: null,
+            pinchStartScale: null,
+
+            // ==================== INIT ====================
+            init() {
+                this.canvas = document.getElementById('cadCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.resizeCanvas();
+                window.addEventListener('resize', () => this.resizeCanvas());
+
+                this.bindCanvasEvents();
+                this.renderLayersUI();
+                this.renderSavedProjectsUI();
+
+                if (window.innerWidth < 1024) {
+                    document.getElementById('sidebar').classList.add('closed');
+                }
+
+                // Restore offline autosave if present, otherwise load default shaft template
+                if (!this.loadAutosave()) {
+                    this.applyTemplate(true);
+                }
+            },
+
+            resizeCanvas() {
+                const parent = this.canvas.parentElement;
+                const dpr = window.devicePixelRatio || 1;
+                const w = parent.clientWidth;
+                const h = Math.max(100, parent.clientHeight - 32);
+                this.canvas.width = Math.floor(w * dpr);
+                this.canvas.height = Math.floor(h * dpr);
+                this.canvas.style.width = w + 'px';
+                this.canvas.style.height = h + 'px';
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                this.render();
+            },
+
+            // ==================== OFFLINE STORAGE ====================
+            saveAutosave() {
+                try {
+                    const payload = {
+                        name: this.currentDesignName,
+                        entities: this.entities,
+                        updatedAt: Date.now()
+                    };
+                    localStorage.setItem(STORAGE_AUTOSAVE_KEY, JSON.stringify(payload));
+                } catch (e) { /* Ignore storage quota errors */ }
+            },
+
+            loadAutosave() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_AUTOSAVE_KEY);
+                    if (!raw) return false;
+                    const data = JSON.parse(raw);
+                    if (Array.isArray(data.entities) && data.entities.length > 0) {
+                        this.entities = data.entities;
+                        this.currentDesignName = data.name || 'تصميم محفوظ';
+                        this.saveHistory(true);
+                        this.zoomFit();
+                        return true;
+                    }
+                } catch (e) { /* Fallback to template */ }
+                return false;
+            },
+
+            getSavedProjects() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_PROJECTS_KEY) || '[]');
+                } catch (e) { return []; }
+            },
+
+            saveCurrentProject() {
+                if (this.entities.length === 0) {
+                    this.toast('اللوحة فارغة! ارسم شكلاً أولاً للحفظ.', 'error');
+                    return;
+                }
+                const input = document.getElementById('saveProjectName');
+                const title = (input.value || '').trim() || this.currentDesignName || 'تصميم ورشة';
+                const list = this.getSavedProjects();
+                list.unshift({
+                    id: 'p_' + Date.now(),
+                    name: title,
+                    date: new Date().toLocaleDateString('ar-EG'),
+                    count: this.entities.length,
+                    entities: JSON.parse(JSON.stringify(this.entities))
+                });
+                try {
+                    localStorage.setItem(STORAGE_PROJECTS_KEY, JSON.stringify(list.slice(0, 50)));
+                    input.value = '';
+                    this.currentDesignName = title;
+                    this.renderSavedProjectsUI();
+                    this.toast('تم حفظ التصميم على الهاتف بنجاح!', 'success');
+                } catch (e) {
+                    this.toast('ذاكرة التخزين ممتلئة، احذف بعض التصميمات القديمة.', 'error');
+                }
+            },
+
+            loadProject(id) {
+                const proj = this.getSavedProjects().find(p => p.id === id);
+                if (!proj) return;
+                this.entities = JSON.parse(JSON.stringify(proj.entities));
+                this.currentDesignName = proj.name;
+                this.selectedIndex = -1;
+                this.highlightedGroupKey = null;
+                this.saveHistory();
+                this.zoomFit();
+                if (window.innerWidth < 1024) document.getElementById('sidebar').classList.add('closed');
+                this.toast(`تم فتح: ${proj.name}`, 'success');
+            },
+
+            deleteProject(id) {
+                const list = this.getSavedProjects().filter(p => p.id !== id);
+                localStorage.setItem(STORAGE_PROJECTS_KEY, JSON.stringify(list));
+                this.renderSavedProjectsUI();
+                this.toast('تم حذف التصميم المحفوظ', 'info');
+            },
+
+            renderSavedProjectsUI() {
+                const container = document.getElementById('savedProjectsList');
+                const list = this.getSavedProjects();
+                if (list.length === 0) {
+                    container.innerHTML = '<div style="text-align:center;font-size:11.5px;color:var(--text-dim);padding:16px 0;">لا توجد تصميمات محفوظة بعد</div>';
+                    return;
+                }
+                container.innerHTML = '';
+                list.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'list-card';
+                    card.innerHTML = `
+                        <div style="min-width:0;flex:1;">
+                            <div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+                            <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${p.date} • ${p.count} عنصر</div>
+                        </div>
+                        <div style="display:flex;gap:5px;flex-shrink:0;">
+                            <button class="chip-btn chip-on" onclick="cadApp.loadProject('${p.id}')">فتح</button>
+                            <button class="chip-btn chip-del" onclick="cadApp.deleteProject('${p.id}')">حذف</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            },
+
+            // ==================== UI CONTROLS ====================
+            toggleSidebar() {
+                document.getElementById('sidebar').classList.toggle('closed');
+            },
+
+            switchTab(tabName) {
+                ['ai', 'templates', 'saved', 'layers'].forEach(t => {
+                    document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+                    document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+                });
+                if (tabName === 'saved') this.renderSavedProjectsUI();
+            },
+
+            switchTemplate() {
+                const val = document.getElementById('templateSelector').value;
+                document.querySelectorAll('.tpl-section').forEach(el => el.classList.add('hidden'));
+                const target = document.getElementById('tpl-' + val);
+                if (target) target.classList.remove('hidden');
+            },
+
+            useExample(text) {
+                document.getElementById('aiPrompt').value = text;
+                this.generateFromPrompt();
+            },
+
+            toggleBreakdown() {
+                this.breakdownCollapsed = !this.breakdownCollapsed;
+                document.getElementById('breakdownBody').classList.toggle('hidden', this.breakdownCollapsed);
+                document.getElementById('breakdownFooter').classList.toggle('hidden', this.breakdownCollapsed);
+                document.getElementById('breakdownChevron').style.transform = this.breakdownCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+            },
+
+            toggleSnap() {
+                this.snapEnabled = !this.snapEnabled;
+                const btn = document.getElementById('btnSnapToggle');
+                btn.classList.toggle('snap-on', this.snapEnabled);
+            },
+
+            setTool(toolName) {
+                this.tool = toolName;
+                this.isDragging = false;
+                this.dragStartWorld = null;
+                this.tempEndWorld = null;
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                const activeBtn = document.getElementById('tool-' + toolName);
+                if (activeBtn) activeBtn.classList.add('active');
+                this.canvas.style.cursor = toolName === 'pan' ? 'grab' : (toolName === 'select' ? 'default' : 'crosshair');
+                this.render();
+            },
+
+            toast(msg, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                const el = document.createElement('div');
+                el.className = `toast ${type}`;
+                el.textContent = msg;
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 300);
+                }, 3000);
+            },
+
+            // ==================== COORDINATES & HISTORY ====================
+            screenToWorld(sx, sy) {
+                const w = this.canvas.clientWidth;
+                const h = this.canvas.clientHeight;
+                return {
+                    x: (sx - (w / 2 + this.view.offsetX)) / this.view.scale,
+                    y: -(sy - (h / 2 + this.view.offsetY)) / this.view.scale
+                };
+            },
+
+            worldToScreen(wx, wy) {
+                const w = this.canvas.clientWidth;
+                const h = this.canvas.clientHeight;
+                return {
+                    x: (w / 2 + this.view.offsetX) + wx * this.view.scale,
+                    y: (h / 2 + this.view.offsetY) - wy * this.view.scale
+                };
+            },
+
+            applySnap(pt) {
+                if (!this.snapEnabled) return pt;
+                return {
+                    x: Math.round(pt.x / this.snapSize) * this.snapSize,
+                    y: Math.round(pt.y / this.snapSize) * this.snapSize
+                };
+            },
+
+            saveHistory(skipAutosave = false) {
+                this.history = this.history.slice(0, this.historyIndex + 1);
+                this.history.push(JSON.stringify(this.entities));
+                if (this.history.length > 40) this.history.shift();
+                this.historyIndex = this.history.length - 1;
+                this.updateBreakdownUI();
+                if (!skipAutosave) this.saveAutosave();
+            },
+
+            undo() {
+                if (this.historyIndex > 0) {
+                    this.historyIndex--;
+                    this.entities = JSON.parse(this.history[this.historyIndex]);
+                    this.selectedIndex = -1;
+                    this.highlightedGroupKey = null;
+                    this.updateBreakdownUI();
+                    this.saveAutosave();
+                    this.render();
+                }
+            },
+
+            redo() {
+                if (this.historyIndex < this.history.length - 1) {
+                    this.historyIndex++;
+                    this.entities = JSON.parse(this.history[this.historyIndex]);
+                    this.selectedIndex = -1;
+                    this.highlightedGroupKey = null;
+                    this.updateBreakdownUI();
+                    this.saveAutosave();
+                    this.render();
+                }
+            },
+
+            clearCanvas() {
+                this.entities = [];
+                this.selectedIndex = -1;
+                this.highlightedGroupKey = null;
+                this.currentDesignName = 'لوحة فارغة';
+                this.saveHistory();
+                this.render();
+                this.toast('تم مسح اللوحة بالكامل', 'info');
+            },
+
+            deleteSelected() {
+                if (this.selectedIndex >= 0 && this.selectedIndex < this.entities.length) {
+                    this.entities.splice(this.selectedIndex, 1);
+                    this.selectedIndex = -1;
+                    this.saveHistory();
+                    this.render();
+                    this.toast('تم حذف العنصر المحدد', 'info');
+                } else {
+                    this.toast('اضغط على عنصر في اللوحة لتحديده أولاً', 'error');
+                }
+            },
+
+            // ==================== OFFLINE PROMPT-TO-CAD ENGINE ====================
+            normalizeArabicDigits(str) {
+                const map = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٫':'.','،':',' };
+                return str.replace(/[٠-٩٫،]/g, ch => map[ch] || ch);
+            },
+
+            extractValueMM(text, patterns, fallbackMM) {
+                for (const pat of patterns) {
+                    const m = text.match(pat);
+                    if (m && m[1]) {
+                        let val = parseFloat(m[1]);
+                        const unit = (m[2] || '').toLowerCase();
+                        if (/سم|سنتي|سنتيمتر|cm/.test(unit)) val *= 10;
+                        else if (/متر|meter|\bm\b/.test(unit) && !/مللي|ملم|مم|سنتيمتر|cm|mm/.test(unit)) val *= 1000;
+                        if (!isNaN(val) && val > 0) return val;
+                    }
+                }
+                return fallbackMM;
+            },
+
+            generateFromPrompt() {
+                const rawPrompt = document.getElementById('aiPrompt').value.trim();
+                if (!rawPrompt) {
+                    this.toast('اكتب وصف الشكل أو القطعة المطلوبة أولاً', 'error');
+                    return;
+                }
+                const mode = document.querySelector('input[name="genMode"]:checked').value;
+                document.getElementById('loadingOverlay').classList.remove('hidden');
+
+                setTimeout(() => {
+                    try {
+                        const result = this.parseEngineeringPrompt(rawPrompt);
+                        this.entities = (mode === 'replace') ? result.entities : this.entities.concat(result.entities);
+                        this.currentDesignName = result.designName;
+                        this.selectedIndex = -1;
+                        this.highlightedGroupKey = null;
+                        this.saveHistory();
+                        this.zoomFit();
+
+                        const summaryBox = document.getElementById('aiSummaryBox');
+                        summaryBox.innerHTML = `<strong style="display:block;color:#6ee7b7;margin-bottom:3px;">${result.designName}</strong>${result.summary}`;
+                        summaryBox.classList.remove('hidden');
+
+                        if (window.innerWidth < 1024) document.getElementById('sidebar').classList.add('closed');
+                        this.toast('تم توليد الرسم الهندسي بنجاح!', 'success');
+                    } catch (err) {
+                        this.toast('تعذر فهم بعض المقاسات، اكتبها بوضوح (مثال: قطر 100 مللي).', 'error');
+                    } finally {
+                        document.getElementById('loadingOverlay').classList.add('hidden');
+                    }
+                }, 300);
+            },
+
+            parseEngineeringPrompt(raw) {
+                const t = this.normalizeArabicDigits(raw).toLowerCase();
+                const unitRx = '(?:\\s*(سنتيمتر|سنتي|سم|مليمتر|مللي|ملم|مم|متر|cm|mm|m))?';
+                const entities = [];
+
+                // 1. FLANGE
+                if (/فلانش|فلنج|flange|وردة|حلقة/.test(t)) {
+                    const od = this.extractValueMM(t, [
+                        new RegExp(`(?:قطر\\s*خارجي|خارجي|خارجيه|od|outer)\\s*(?:ها|ه)?\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`),
+                        new RegExp(`قطر(?:ها)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)
+                    ], 400);
+                    const id = this.extractValueMM(t, [
+                        new RegExp(`(?:قطر\\s*داخلي|والداخلي|داخلي|داخليه|ثقب\\s*داخلي|id|inner|bore)\\s*(?:ها|ه)?\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)
+                    ], Math.round(od * 0.55));
+                    const spacing = this.extractValueMM(t, [
+                        new RegExp(`(?:كل|مساف[ةه]|spacing)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)
+                    ], 0);
+                    const countMatch = t.match(/(\d+)\s*(?:خرم|ثقب|ثقوب|مسمار|مسامير|holes?|bolts?)/);
+                    const holeDia = this.extractValueMM(t, [
+                        new RegExp(`(?:خرم|ثقب|مسمار|مسامير)\\s*(?:ب?قطر)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`),
+                        new RegExp(`(?:قطر\\s*(?:الخرم|الثقب|المسمار))\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)
+                    ], 12);
+
+                    const ro = od / 2;
+                    const ri = Math.min(id / 2, ro - 5);
+                    entities.push({ type: 'CIRCLE', layer: 'OUTLINE', label: `الدائرة الخارجية للفلانشة (Ø${od}mm)`, cx: 0, cy: 0, r: ro });
+                    if (ri > 0) entities.push({ type: 'CIRCLE', layer: 'HOLES', label: `الفتحة الداخلية للفلانشة (Ø${ri * 2}mm)`, cx: 0, cy: 0, r: ri });
+
+                    const dPitch = (od + (ri * 2)) / 2;
+                    const rPitch = dPitch / 2;
+                    let holeCount = 0;
+                    if (spacing > 0) holeCount = Math.max(3, Math.round((Math.PI * dPitch) / spacing));
+                    else if (countMatch) holeCount = Math.max(1, parseInt(countMatch[1], 10));
+                    else if (/خرم|ثقب|مسمار|مسامير|bolt|hole/.test(t)) holeCount = 8;
+
+                    if (holeCount > 0) {
+                        entities.push({ type: 'CIRCLE', layer: 'ENGRAVE', label: `دائرة توزيع المسامير (PCD Ø${dPitch.toFixed(1)}mm)`, cx: 0, cy: 0, r: rPitch });
+                        for (let i = 0; i < holeCount; i++) {
+                            const angle = (i * 2 * Math.PI) / holeCount;
+                            entities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب مسمار تثبيت', cx: rPitch * Math.cos(angle), cy: rPitch * Math.sin(angle), r: holeDia / 2 });
+                        }
+                    }
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(ro + 15), y1: 0, x2: ro + 15, y2: 0 });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(ro + 15), x2: 0, y2: ro + 15 });
+
+                    return {
+                        designName: `فلانشة Ø${od} / Ø${ri * 2}mm (${holeCount} ثقب)`,
+                        summary: `تم رسم فلانشة بقطر خارجي ${od} مم وقطر داخلي ${ri * 2} مم، مع توزيع ${holeCount} ثقب بقطر ${holeDia} مم.`,
+                        entities
+                    };
+                }
+
+                // 2. STEPPED SHAFT
+                if (/عمود|shaft|مدرج|درجات/.test(t)) {
+                    const stepRegex = new RegExp(`قطر\\s*(\\d+(?:\\.\\d+)?)${unitRx}[^\\d]{1,25}?(?:ب?طول|length)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`, 'g');
+                    const steps = [];
+                    let m;
+                    while ((m = stepRegex.exec(t)) !== null) {
+                        let d = parseFloat(m[1]);
+                        if (/سم|سنتي|cm/.test(m[2] || '')) d *= 10;
+                        let l = parseFloat(m[3]);
+                        if (/سم|سنتي|cm/.test(m[4] || '')) l *= 10;
+                        if (d > 0 && l > 0) steps.push({ d, l });
+                    }
+                    if (steps.length === 0) steps.push({ d: 40, l: 60 }, { d: 65, l: 120 }, { d: 35, l: 60 });
+
+                    const topPts = [], botPts = [];
+                    let curX = 0;
+                    steps.forEach((st, idx) => {
+                        const r = st.d / 2;
+                        const ch = (idx === 0 || idx === steps.length - 1) ? Math.min(2.5, r / 4, st.l / 4) : 0;
+                        if (idx === 0 && ch > 0) {
+                            topPts.push({ x: 0, y: r - ch }, { x: ch, y: r });
+                            botPts.push({ x: 0, y: -(r - ch) }, { x: ch, y: -r });
+                        } else {
+                            topPts.push({ x: curX, y: r });
+                            botPts.push({ x: curX, y: -r });
+                        }
+                        curX += st.l;
+                        if (idx === steps.length - 1 && ch > 0) {
+                            topPts.push({ x: curX - ch, y: r }, { x: curX, y: r - ch });
+                            botPts.push({ x: curX - ch, y: -r }, { x: curX, y: -(r - ch) });
+                        } else {
+                            topPts.push({ x: curX, y: r });
+                            botPts.push({ x: curX, y: -r });
+                        }
+                        if (idx < steps.length - 1) {
+                            const nextR = steps[idx + 1].d / 2;
+                            entities.push({ type: 'LINE', layer: 'ENGRAVE', label: `كتف انتقال (Ø${st.d} → Ø${steps[idx + 1].d})`, x1: curX, y1: -Math.min(r, nextR), x2: curX, y2: Math.min(r, nextR) });
+                        }
+                    });
+                    entities.unshift({ type: 'POLYLINE', layer: 'OUTLINE', label: `محيط العمود المدرج (${steps.length} درجات)`, closed: true, points: topPts.concat(botPts.reverse()) });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور الخراطة (Centerline)', x1: -15, y1: 0, x2: curX + 15, y2: 0 });
+                    return {
+                        designName: `عمود خراطة مدرج (${steps.length} درجات × ${curX}mm)`,
+                        summary: `تم رسم عمود خراطة بطول إجمالي ${curX} مم مكون من ${steps.length} درجات (${steps.map(s => 'Ø' + s.d).join(' / ')}).`,
+                        entities
+                    };
+                }
+
+                // 3. HUB WITH KEYWAY
+                if (/خابور|keyway|صرة|صورة|hub/.test(t)) {
+                    const od = this.extractValueMM(t, [new RegExp(`(?:خارجي|خارجي[ةه]|صرة|od)\\s*(?:ها)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 120);
+                    const id = this.extractValueMM(t, [new RegExp(`(?:داخلي|ثقب\\s*محور|محور|عمود|bore|id)\\s*(?:ه|ها)?\\s*(?:قطر(?:ه)?)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 40);
+                    const kw = this.extractValueMM(t, [new RegExp(`(?:عرض(?:ه)?|width)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 12);
+                    const kd = this.extractValueMM(t, [new RegExp(`(?:عمق(?:ه)?|depth)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 5);
+                    const boltMatch = t.match(/(\d+)\s*(?:ثقب|ثقوب|مسمار|مسامير)/);
+                    const bolts = boltMatch ? parseInt(boltMatch[1], 10) : 0;
+                    const bdia = this.extractValueMM(t, [new RegExp(`(?:مسامير|مسمار)\\s*(?:ب?قطر)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 10);
+
+                    const ro = od / 2, ri = Math.min(id / 2, ro - 10);
+                    entities.push({ type: 'CIRCLE', layer: 'OUTLINE', label: `القطر الخارجي للصرة (Ø${od}mm)`, cx: 0, cy: 0, r: ro });
+                    const halfW = Math.min(kw / 2, ri - 1);
+                    const yInt = Math.sqrt(Math.max(1, ri * ri - halfW * halfW));
+                    const yTop = ri + kd;
+                    const angDeg = Math.atan2(yInt, halfW) * 180 / Math.PI;
+                    entities.push({ type: 'ARC', layer: 'HOLES', label: `ثقب العمود الرئيسي (Ø${id}mm)`, cx: 0, cy: 0, r: ri, startAngle: 180 - angDeg, endAngle: 360 + angDeg });
+                    entities.push({ type: 'POLYLINE', layer: 'HOLES', label: `مجرى الخابور (${kw}×${kd}mm)`, closed: false, points: [{ x: halfW, y: yInt }, { x: halfW, y: yTop }, { x: -halfW, y: yTop }, { x: -halfW, y: yInt }] });
+                    if (bolts > 0) {
+                        const rPitch = (ro + yTop) / 2;
+                        entities.push({ type: 'CIRCLE', layer: 'ENGRAVE', label: 'دائرة توزيع المسامير', cx: 0, cy: 0, r: rPitch });
+                        for (let i = 0; i < bolts; i++) {
+                            const a = (i * 2 * Math.PI) / bolts + Math.PI / bolts;
+                            entities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب مسمار تثبيت', cx: rPitch * Math.cos(a), cy: rPitch * Math.sin(a), r: bdia / 2 });
+                        }
+                    }
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(ro + 12), y1: 0, x2: ro + 12, y2: 0 });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(ro + 12), x2: 0, y2: ro + 12 });
+                    return {
+                        designName: `صرة بمجرى خابور Ø${od}/Ø${id}mm`,
+                        summary: `صرة بقطر خارجي ${od} مم وثقب عمود ${id} مم مع مجرى خابور (${kw}×${kd} مم).`,
+                        entities
+                    };
+                }
+
+                // 4. FLANGED BUSHING
+                if (/جلب[ةه]|bushing|شف[ةه]/.test(t)) {
+                    const fod = this.extractValueMM(t, [new RegExp(`(?:قطر\\s*الشف[ةه]|شف[ةه]\\s*ب?قطر)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 100);
+                    const fl = this.extractValueMM(t, [new RegExp(`(?:سمك(?:ها)?|سمك\\s*الشف[ةه])\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 15);
+                    const od = this.extractValueMM(t, [new RegExp(`(?:قطر\\s*(?:الجسم|الجلب[ةه]|خارجي)|خارجي(?:ها)?)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 70);
+                    const id = this.extractValueMM(t, [new RegExp(`(?:داخلي|ثقب)\\s*(?:ها)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 40);
+                    const totalL = this.extractValueMM(t, [new RegExp(`(?:طول(?:ها)?\\s*(?:الكلي)?|الطول\\s*الكلي)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 80);
+
+                    const rf = Math.max(fod, od) / 2, ro = Math.min(fod, od) / 2, ri = Math.min(id / 2, ro - 3);
+                    entities.push({
+                        type: 'POLYLINE', layer: 'OUTLINE', label: `جسم الجلبة الخارجي (Ø${rf * 2}/Ø${ro * 2})`, closed: true,
+                        points: [{ x: 0, y: -rf }, { x: fl, y: -rf }, { x: fl, y: -ro }, { x: totalL, y: -ro }, { x: totalL, y: ro }, { x: fl, y: ro }, { x: fl, y: rf }, { x: 0, y: rf }]
+                    });
+                    if (ri > 0) {
+                        entities.push({ type: 'LINE', layer: 'HOLES', label: `حدود الثقب الداخلي (Ø${ri * 2}mm)`, x1: 0, y1: ri, x2: totalL, y2: ri });
+                        entities.push({ type: 'LINE', layer: 'HOLES', label: `حدود الثقب الداخلي (Ø${ri * 2}mm)`, x1: 0, y1: -ri, x2: totalL, y2: -ri });
+                    }
+                    entities.push({ type: 'LINE', layer: 'ENGRAVE', label: 'خط نهاية الشفة', x1: fl, y1: -ro, x2: fl, y2: ro });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور الخراطة', x1: -15, y1: 0, x2: totalL + 15, y2: 0 });
+                    return {
+                        designName: `مقطع جلبة بشفة Ø${rf * 2}/Ø${ro * 2} × ${totalL}mm`,
+                        summary: `جلبة بشفة قطر ${rf * 2} مم وسمك ${fl} مم، وجسم ${ro * 2} مم وثقب داخلي ${ri * 2} مم وطول ${totalL} مم.`,
+                        entities
+                    };
+                }
+
+                // 5. SPUR GEAR
+                if (/ترس|gear|سن[ةه]|اسنان|أسنان/.test(t)) {
+                    const zMatch = t.match(/(\d+)\s*(?:سن|اسنان|أسنان|teeth)/);
+                    const z = zMatch ? Math.max(6, Math.min(100, parseInt(zMatch[1], 10))) : 20;
+                    const mod = this.extractValueMM(t, [new RegExp(`(?:موديول|module)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 5);
+                    const bore = this.extractValueMM(t, [new RegExp(`(?:ثقب|محور|داخلي|bore)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], Math.round(z * mod * 0.25));
+                    return {
+                        designName: `ترس ميكانيكي ${z} سنة (M${mod})`,
+                        summary: `ترس ميكانيكي بعدد ${z} سنة وموديول ${mod} مم.`,
+                        entities: this.buildGearEntities(z, mod, bore)
+                    };
+                }
+
+                // 6. CIRCLE OR PLATE
+                if (/دائر[ةه]|قرص|circle|disc/.test(t) && !/مستطيل|مربع|لوح/.test(t)) {
+                    const d = this.extractValueMM(t, [new RegExp(`(?:قطر(?:ها)?|dia)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`), new RegExp(`(\\d+(?:\\.\\d+)?)${unitRx}`)], 150);
+                    entities.push({ type: 'CIRCLE', layer: 'OUTLINE', label: `دائرة خارجية (Ø${d}mm)`, cx: 0, cy: 0, r: d / 2 });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(d / 2 + 12), y1: 0, x2: d / 2 + 12, y2: 0 });
+                    entities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(d / 2 + 12), x2: 0, y2: d / 2 + 12 });
+                    return { designName: `قرص دائري Ø${d}mm`, summary: `قرص دائري بقطر ${d} مم مع خطوط المحور.`, entities };
+                }
+
+                const w = this.extractValueMM(t, [
+                    new RegExp(`(?:عرض(?:ه|ها)?|width)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`),
+                    new RegExp(`(\\d+(?:\\.\\d+)?)${unitRx}\\s*(?:في|×|x|\\*)\\s*\\d+`)
+                ], 200);
+                const h = this.extractValueMM(t, [
+                    new RegExp(`(?:طول(?:ه|ها)?|ارتفاع(?:ه|ها)?|height)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`),
+                    new RegExp(`\\d+(?:\\.\\d+)?${unitRx}\\s*(?:في|×|x|\\*)\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)
+                ], 140);
+                entities.push({ type: 'POLYLINE', layer: 'OUTLINE', label: `إطار اللوحة الخارجي (${w}×${h}mm)`, closed: true, points: [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }] });
+                if (/ثقب|خرم|مسمار|مسامير|اركان|أركان/.test(t)) {
+                    const hd = this.extractValueMM(t, [new RegExp(`(?:ثقب|خرم|مسمار)\\s*(?:قطر)?\\s*(\\d+(?:\\.\\d+)?)${unitRx}`)], 10);
+                    const off = Math.min(20, w * 0.15, h * 0.15);
+                    [[off, off], [w - off, off], [w - off, h - off], [off, h - off]].forEach(([cx, cy]) => {
+                        entities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب تثبيت بالركن', cx, cy, r: hd / 2 });
+                    });
+                }
+                return { designName: `لوحة معدنية ${w}×${h}mm`, summary: `لوحة معدنية بأبعاد ${w} × ${h} مم.`, entities };
+            },
+
+            buildGearEntities(teeth, mod, bore) {
+                const ents = [];
+                const pitchR = (teeth * mod) / 2;
+                const outerR = pitchR + mod;
+                const rootR = Math.max(4, pitchR - 1.25 * mod);
+                const pts = [];
+                const step = (2 * Math.PI) / teeth;
+                for (let i = 0; i < teeth; i++) {
+                    const a0 = i * step;
+                    pts.push(
+                        { x: rootR * Math.cos(a0), y: rootR * Math.sin(a0) },
+                        { x: rootR * Math.cos(a0 + step * 0.18), y: rootR * Math.sin(a0 + step * 0.18) },
+                        { x: outerR * Math.cos(a0 + step * 0.32), y: outerR * Math.sin(a0 + step * 0.32) },
+                        { x: outerR * Math.cos(a0 + step * 0.62), y: outerR * Math.sin(a0 + step * 0.62) },
+                        { x: rootR * Math.cos(a0 + step * 0.76), y: rootR * Math.sin(a0 + step * 0.76) }
+                    );
+                }
+                ents.push({ type: 'POLYLINE', layer: 'OUTLINE', label: `محيط أسنان الترس (${teeth} سنة)`, closed: true, points: pts });
+                ents.push({ type: 'CIRCLE', layer: 'ENGRAVE', label: `دائرة الخطوة (Ø${(pitchR * 2).toFixed(1)}mm)`, cx: 0, cy: 0, r: pitchR });
+                if (bore > 0 && bore / 2 < rootR - 2) ents.push({ type: 'CIRCLE', layer: 'HOLES', label: `ثقب المحور (Ø${bore}mm)`, cx: 0, cy: 0, r: bore / 2 });
+                ents.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(outerR + 10), y1: 0, x2: outerR + 10, y2: 0 });
+                ents.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(outerR + 10), x2: 0, y2: outerR + 10 });
+                return ents;
+            },
+
+            // ==================== PARAMETRIC TEMPLATES ====================
+            applyTemplate(silent = false) {
+                const tpl = document.getElementById('templateSelector').value;
+                const newEntities = [];
+
+                if (tpl === 'shaft') {
+                    const d1 = Math.max(5, parseFloat(document.getElementById('sh_d1').value) || 40);
+                    const l1 = Math.max(5, parseFloat(document.getElementById('sh_l1').value) || 60);
+                    const d2 = Math.max(5, parseFloat(document.getElementById('sh_d2').value) || 70);
+                    const l2 = Math.max(5, parseFloat(document.getElementById('sh_l2').value) || 110);
+                    const d3 = Math.max(5, parseFloat(document.getElementById('sh_d3').value) || 35);
+                    const l3 = Math.max(5, parseFloat(document.getElementById('sh_l3').value) || 55);
+                    const ch = Math.max(0, Math.min(parseFloat(document.getElementById('sh_ch').value) || 0, d1 / 4, d3 / 4, l1 / 3, l3 / 3));
+                    const r1 = d1 / 2, r2 = d2 / 2, r3 = d3 / 2;
+                    const x1 = l1, x2 = l1 + l2, x3 = l1 + l2 + l3;
+
+                    newEntities.push({
+                        type: 'POLYLINE', layer: 'OUTLINE', label: `محيط العمود المدرج (طول ${x3}mm)`, closed: true,
+                        points: [
+                            { x: 0, y: -(r1 - ch) }, { x: ch, y: -r1 }, { x: x1, y: -r1 },
+                            { x: x1, y: -r2 }, { x: x2, y: -r2 }, { x: x2, y: -r3 },
+                            { x: x3 - ch, y: -r3 }, { x: x3, y: -(r3 - ch) },
+                            { x: x3, y: (r3 - ch) }, { x: x3 - ch, y: r3 },
+                            { x: x2, y: r3 }, { x: x2, y: r2 }, { x: x1, y: r2 },
+                            { x: x1, y: r1 }, { x: ch, y: r1 }, { x: 0, y: (r1 - ch) }
+                        ]
+                    });
+                    newEntities.push({ type: 'LINE', layer: 'ENGRAVE', label: `كتف الانتقال (Ø${d1} → Ø${d2})`, x1: x1, y1: -Math.min(r1, r2), x2: x1, y2: Math.min(r1, r2) });
+                    newEntities.push({ type: 'LINE', layer: 'ENGRAVE', label: `كتف الانتقال (Ø${d2} → Ø${d3})`, x1: x2, y1: -Math.min(r2, r3), x2: x2, y2: Math.min(r2, r3) });
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور الخراطة', x1: -15, y1: 0, x2: x3 + 15, y2: 0 });
+                    this.currentDesignName = `عمود خراطة مدرج Ø${d1}/Ø${d2}/Ø${d3} × ${x3}mm`;
+                }
+                else if (tpl === 'bushing') {
+                    const fod = Math.max(10, parseFloat(document.getElementById('bu_fod').value) || 110);
+                    const fl = Math.max(2, parseFloat(document.getElementById('bu_fl').value) || 18);
+                    const od = Math.max(8, parseFloat(document.getElementById('bu_od').value) || 75);
+                    const id = Math.max(0, parseFloat(document.getElementById('bu_id').value) || 45);
+                    const totalL = Math.max(fl + 5, parseFloat(document.getElementById('bu_l').value) || 90);
+                    if (id >= od || od > fod) { this.toast('تأكد أن قطر الشفة ≥ القطر الخارجي > الداخلي', 'error'); return; }
+                    const rf = fod / 2, ro = od / 2, ri = id / 2;
+                    newEntities.push({
+                        type: 'POLYLINE', layer: 'OUTLINE', label: `جسم الجلبة الخارجي (Ø${fod}/Ø${od})`, closed: true,
+                        points: [{ x: 0, y: -rf }, { x: fl, y: -rf }, { x: fl, y: -ro }, { x: totalL, y: -ro }, { x: totalL, y: ro }, { x: fl, y: ro }, { x: fl, y: rf }, { x: 0, y: rf }]
+                    });
+                    if (ri > 0) {
+                        newEntities.push({ type: 'LINE', layer: 'HOLES', label: `حدود الثقب الداخلي (Ø${id}mm)`, x1: 0, y1: ri, x2: totalL, y2: ri });
+                        newEntities.push({ type: 'LINE', layer: 'HOLES', label: `حدود الثقب الداخلي (Ø${id}mm)`, x1: 0, y1: -ri, x2: totalL, y2: -ri });
+                    }
+                    newEntities.push({ type: 'LINE', layer: 'ENGRAVE', label: 'خط نهاية الشفة', x1: fl, y1: -ro, x2: fl, y2: ro });
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور الخراطة', x1: -15, y1: 0, x2: totalL + 15, y2: 0 });
+                    this.currentDesignName = `مقطع جلبة بشفة Ø${fod}/Ø${od}/Ø${id} × ${totalL}mm`;
+                }
+                else if (tpl === 'keyway') {
+                    const od = Math.max(20, parseFloat(document.getElementById('kw_od').value) || 140);
+                    const id = Math.max(10, parseFloat(document.getElementById('kw_id').value) || 45);
+                    const kw = Math.max(2, parseFloat(document.getElementById('kw_w').value) || 14);
+                    const kd = Math.max(1, parseFloat(document.getElementById('kw_d').value) || 5.5);
+                    const bolts = Math.max(0, parseInt(document.getElementById('kw_bolts').value, 10) || 0);
+                    const bdia = Math.max(2, parseFloat(document.getElementById('kw_bdia').value) || 12);
+                    if (id >= od || kw >= id) { this.toast('تأكد أن القطر الخارجي > قطر الثقب > عرض الخابور', 'error'); return; }
+                    const ro = od / 2, ri = id / 2;
+                    newEntities.push({ type: 'CIRCLE', layer: 'OUTLINE', label: 'القطر الخارجي للصرة', cx: 0, cy: 0, r: ro });
+                    const halfW = kw / 2;
+                    const yInt = Math.sqrt(ri * ri - halfW * halfW);
+                    const yTop = ri + kd;
+                    const angDeg = Math.atan2(yInt, halfW) * 180 / Math.PI;
+                    newEntities.push({ type: 'ARC', layer: 'HOLES', label: `ثقب العمود الرئيسي (Ø${id}mm)`, cx: 0, cy: 0, r: ri, startAngle: 180 - angDeg, endAngle: 360 + angDeg });
+                    newEntities.push({ type: 'POLYLINE', layer: 'HOLES', label: `مجرى الخابور (${kw}×${kd}mm)`, closed: false, points: [{ x: halfW, y: yInt }, { x: halfW, y: yTop }, { x: -halfW, y: yTop }, { x: -halfW, y: yInt }] });
+                    if (bolts > 0) {
+                        const rPitch = (ro + yTop) / 2;
+                        newEntities.push({ type: 'CIRCLE', layer: 'ENGRAVE', label: 'دائرة توزيع المسامير', cx: 0, cy: 0, r: rPitch });
+                        for (let i = 0; i < bolts; i++) {
+                            const a = (i * 2 * Math.PI) / bolts + Math.PI / bolts;
+                            newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب مسمار تثبيت', cx: rPitch * Math.cos(a), cy: rPitch * Math.sin(a), r: bdia / 2 });
+                        }
+                    }
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(ro + 12), y1: 0, x2: ro + 12, y2: 0 });
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(ro + 12), x2: 0, y2: ro + 12 });
+                    this.currentDesignName = `صرة بمجرى خابور Ø${od}/Ø${id}`;
+                }
+                else if (tpl === 'flange') {
+                    const od = Math.max(20, parseFloat(document.getElementById('fl_od').value) || 400);
+                    const id = Math.max(0, parseFloat(document.getElementById('fl_id').value) || 250);
+                    const countIn = parseInt(document.getElementById('fl_count').value, 10) || 0;
+                    const spacing = Math.max(5, parseFloat(document.getElementById('fl_spacing').value) || 40);
+                    const hdia = Math.max(2, parseFloat(document.getElementById('fl_hdia').value) || 12);
+                    if (id >= od) { this.toast('القطر الخارجي يجب أن يكون أكبر من الداخلي', 'error'); return; }
+                    const ro = od / 2, ri = id / 2, dPitch = (od + id) / 2, rPitch = dPitch / 2;
+                    const count = countIn > 0 ? countIn : Math.max(3, Math.round((Math.PI * dPitch) / spacing));
+                    newEntities.push({ type: 'CIRCLE', layer: 'OUTLINE', label: 'الدائرة الخارجية للفلانشة', cx: 0, cy: 0, r: ro });
+                    if (ri > 0) newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'الفتحة الداخلية للفلانشة', cx: 0, cy: 0, r: ri });
+                    newEntities.push({ type: 'CIRCLE', layer: 'ENGRAVE', label: `دائرة توزيع المسامير (Ø${dPitch.toFixed(1)}mm)`, cx: 0, cy: 0, r: rPitch });
+                    for (let i = 0; i < count; i++) {
+                        const a = (i * 2 * Math.PI) / count;
+                        newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب مسمار تثبيت', cx: rPitch * Math.cos(a), cy: rPitch * Math.sin(a), r: hdia / 2 });
+                    }
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور أفقي', x1: -(ro + 15), y1: 0, x2: ro + 15, y2: 0 });
+                    newEntities.push({ type: 'LINE', layer: 'CENTER', label: 'خط محور رأسي', x1: 0, y1: -(ro + 15), x2: 0, y2: ro + 15 });
+                    this.currentDesignName = `فلانشة Ø${od}/Ø${id}mm (${count} ثقب)`;
+                }
+                else if (tpl === 'gear') {
+                    const teeth = Math.max(6, parseInt(document.getElementById('gr_teeth').value, 10) || 20);
+                    const mod = Math.max(1, parseFloat(document.getElementById('gr_mod').value) || 5);
+                    const bore = Math.max(0, parseFloat(document.getElementById('gr_bore').value) || 25);
+                    newEntities.push(...this.buildGearEntities(teeth, mod, bore));
+                    this.currentDesignName = `ترس ميكانيكي ${teeth} سنة (M${mod})`;
+                }
+                else if (tpl === 'cone') {
+                    const h = Math.max(10, parseFloat(document.getElementById('cn_h').value) || 300);
+                    const d1 = Math.max(10, parseFloat(document.getElementById('cn_d1').value) || 200);
+                    const d2 = Math.max(0, parseFloat(document.getElementById('cn_d2').value) || 100);
+                    const rL = Math.max(d1, d2) / 2, rS = Math.min(d1, d2) / 2;
+                    if (rL === rS) {
+                        const w = Math.PI * d1;
+                        newEntities.push({ type: 'POLYLINE', layer: 'OUTLINE', label: 'إفراد أسطوانة', closed: true, points: [{ x: -w / 2, y: 0 }, { x: w / 2, y: 0 }, { x: w / 2, y: h }, { x: -w / 2, y: h }] });
+                    } else {
+                        const L = Math.sqrt(h * h + Math.pow(rL - rS, 2));
+                        const R1 = (rL * L) / (rL - rS), R2 = (rS * L) / (rL - rS);
+                        const thetaDeg = (rL / R1) * 360;
+                        const sA = 90 - thetaDeg / 2, eA = 90 + thetaDeg / 2;
+                        const sR = sA * Math.PI / 180, eR = eA * Math.PI / 180;
+                        newEntities.push({ type: 'ARC', layer: 'OUTLINE', label: 'القوس الخارجي للمخروط', cx: 0, cy: 0, r: R1, startAngle: sA, endAngle: eA });
+                        if (R2 > 0) newEntities.push({ type: 'ARC', layer: 'OUTLINE', label: 'القوس الداخلي للمخروط', cx: 0, cy: 0, r: R2, startAngle: sA, endAngle: eA });
+                        newEntities.push({ type: 'LINE', layer: 'OUTLINE', label: 'ضلع جانبي', x1: R1 * Math.cos(sR), y1: R1 * Math.sin(sR), x2: R2 * Math.cos(sR), y2: R2 * Math.sin(sR) });
+                        newEntities.push({ type: 'LINE', layer: 'OUTLINE', label: 'ضلع جانبي', x1: R1 * Math.cos(eR), y1: R1 * Math.sin(eR), x2: R2 * Math.cos(eR), y2: R2 * Math.sin(eR) });
+                    }
+                    this.currentDesignName = `إفراد مخروط Ø${d1}/Ø${d2} × H${h}mm`;
+                }
+                else if (tpl === 'grid') {
+                    const w = Math.max(20, parseFloat(document.getElementById('gd_w').value) || 400);
+                    const h = Math.max(20, parseFloat(document.getElementById('gd_h').value) || 300);
+                    const m = Math.max(0, parseFloat(document.getElementById('gd_m').value) || 30);
+                    const d = Math.max(1, parseFloat(document.getElementById('gd_d').value) || 12);
+                    const gap = Math.max(1, parseFloat(document.getElementById('gd_g').value) || 15);
+                    if (m * 2 >= w || m * 2 >= h) { this.toast('الهامش كبير جداً بالنسبة لحجم اللوح!', 'error'); return; }
+                    newEntities.push({ type: 'POLYLINE', layer: 'OUTLINE', label: `إطار لوح التخريم (${w}×${h}mm)`, closed: true, points: [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }] });
+                    const r = d / 2, step = d + gap, uW = w - 2 * m, uH = h - 2 * m;
+                    const cols = Math.floor((uW + gap) / step), rows = Math.floor((uH + gap) / step);
+                    if (cols > 0 && rows > 0) {
+                        const sX = m + (uW - (cols * d + (cols - 1) * gap)) / 2 + r;
+                        const sY = m + (uH - (rows * d + (rows - 1) * gap)) / 2 + r;
+                        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+                            newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب شبكة تخريم', cx: sX + i * step, cy: sY + j * step, r });
+                        }
+                    }
+                    this.currentDesignName = `شبكة تخريم ${w}×${h}mm (${cols * rows} ثقب)`;
+                }
+                else if (tpl === 'plate') {
+                    const w = Math.max(20, parseFloat(document.getElementById('pl_w').value) || 200);
+                    const h = Math.max(20, parseFloat(document.getElementById('pl_h').value) || 140);
+                    const r = Math.max(0, Math.min(parseFloat(document.getElementById('pl_r').value) || 15, w / 2 - 1, h / 2 - 1));
+                    const hd = Math.max(0, parseFloat(document.getElementById('pl_hd').value) || 10);
+                    const cd = Math.max(0, parseFloat(document.getElementById('pl_cd').value) || 50);
+                    const pts = [], segs = 10;
+                    const addC = (cx, cy, a1, a2) => { for (let i = 0; i <= segs; i++) { const a = a1 + (a2 - a1) * (i / segs); pts.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }); } };
+                    addC(w - r, h - r, 0, Math.PI / 2); addC(r, h - r, Math.PI / 2, Math.PI);
+                    addC(r, r, Math.PI, 1.5 * Math.PI); addC(w - r, r, 1.5 * Math.PI, 2 * Math.PI);
+                    newEntities.push({ type: 'POLYLINE', layer: 'OUTLINE', label: `إطار لوحة التثبيت (${w}×${h}mm)`, closed: true, points: pts });
+                    if (hd > 0) {
+                        const off = Math.max(r, hd * 1.4);
+                        [[off, off], [w - off, off], [w - off, h - off], [off, h - off]].forEach(([cx, cy]) => newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'ثقب تثبيت بالركن', cx, cy, r: hd / 2 }));
+                    }
+                    if (cd > 0 && cd < Math.min(w, h) - 10) newEntities.push({ type: 'CIRCLE', layer: 'HOLES', label: 'فتحة وسطى', cx: w / 2, cy: h / 2, r: cd / 2 });
+                    this.currentDesignName = `لوحة تثبيت ${w}×${h}mm`;
+                }
+
+                this.entities = newEntities;
+                this.selectedIndex = -1;
+                this.highlightedGroupKey = null;
+                this.saveHistory();
+                this.zoomFit();
+                if (!silent) {
+                    this.toast('تم تطبيق القالب بنجاح!', 'success');
+                    if (window.innerWidth < 1024) document.getElementById('sidebar').classList.add('closed');
+                }
+            },
+
+            // ==================== LAYERS & BREAKDOWN ====================
+            renderLayersUI() {
+                const container = document.getElementById('layersList');
+                container.innerHTML = '';
+                Object.entries(this.layers).forEach(([key, layer]) => {
+                    const row = document.createElement('div');
+                    row.className = 'list-card';
+                    row.innerHTML = `
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span class="dot" style="background:${layer.color};border:1px solid rgba(255,255,255,0.2);"></span>
+                            <span style="font-size:12px;font-weight:700;">${layer.name}</span>
+                        </div>
+                        <button onclick="cadApp.toggleLayer('${key}')" class="chip-btn ${layer.visible ? 'chip-on' : 'chip-off'}">
+                            ${layer.visible ? 'ظاهر' : 'مخفي'}
+                        </button>
+                    `;
+                    container.appendChild(row);
+                });
+            },
+
+            toggleLayer(key) {
+                if (this.layers[key]) {
+                    this.layers[key].visible = !this.layers[key].visible;
+                    this.renderLayersUI();
+                    this.render();
+                }
+            },
+
+            getEntityLength(ent) {
+                if (ent.type === 'LINE') return Math.hypot(ent.x2 - ent.x1, ent.y2 - ent.y1);
+                if (ent.type === 'CIRCLE') return 2 * Math.PI * ent.r;
+                if (ent.type === 'ARC') {
+                    let s = ent.endAngle - ent.startAngle; if (s < 0) s += 360;
+                    return (s * Math.PI / 180) * ent.r;
+                }
+                if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                    let len = 0;
+                    for (let i = 1; i < ent.points.length; i++) len += Math.hypot(ent.points[i].x - ent.points[i - 1].x, ent.points[i].y - ent.points[i - 1].y);
+                    if (ent.closed) len += Math.hypot(ent.points[0].x - ent.points[ent.points.length - 1].x, ent.points[0].y - ent.points[ent.points.length - 1].y);
+                    return len;
+                }
+                return 0;
+            },
+
+            getEntityGroupInfo(ent) {
+                const defaults = { LINE: 'خط هندسي', CIRCLE: 'دائرة / ثقب', ARC: 'قوس هندسي', POLYLINE: 'شكل مغلق' };
+                const name = ent.label || defaults[ent.type] || 'عنصر';
+                let spec = '';
+                if (ent.type === 'CIRCLE') spec = `Ø ${(ent.r * 2).toFixed(1)} mm`;
+                else if (ent.type === 'ARC') spec = `R ${ent.r.toFixed(1)} mm`;
+                else if (ent.type === 'LINE') spec = `L ${this.getEntityLength(ent).toFixed(1)} mm`;
+                else if (ent.type === 'POLYLINE') spec = `محيط ${this.getEntityLength(ent).toFixed(1)} mm`;
+                return { key: `${ent.layer}|${name}|${spec}`, name, spec, layer: ent.layer };
+            },
+
+            updateBreakdownUI() {
+                const body = document.getElementById('breakdownBody');
+                document.getElementById('breakdownTotalBadge').textContent = this.entities.length;
+                const totalLenEl = document.getElementById('totalCutLength');
+
+                if (this.entities.length === 0) {
+                    body.innerHTML = '<div style="text-align:center;font-size:11.5px;color:var(--text-dim);padding:14px 0;">لا توجد عناصر في الرسم</div>';
+                    totalLenEl.textContent = '0 mm';
+                    return;
+                }
+
+                const groups = new Map();
+                let totalCut = 0;
+                this.entities.forEach(ent => {
+                    if (ent.layer !== 'CENTER') totalCut += this.getEntityLength(ent);
+                    const info = this.getEntityGroupInfo(ent);
+                    if (!groups.has(info.key)) groups.set(info.key, { ...info, count: 0 });
+                    groups.get(info.key).count++;
+                });
+
+                body.innerHTML = '';
+                groups.forEach(g => {
+                    const color = this.layers[g.layer]?.color || '#fff';
+                    const row = document.createElement('div');
+                    row.className = 'bd-row' + (this.highlightedGroupKey === g.key ? ' highlighted' : '');
+                    row.onclick = () => {
+                        this.highlightedGroupKey = (this.highlightedGroupKey === g.key) ? null : g.key;
+                        this.selectedIndex = -1;
+                        this.updateBreakdownUI();
+                        this.render();
+                    };
+                    row.innerHTML = `
+                        <div class="bd-row-info">
+                            <span class="dot" style="background:${color}"></span>
+                            <div style="min-width:0;">
+                                <div class="bd-name">${g.name}</div>
+                                <div class="bd-spec mono">${g.spec}</div>
+                            </div>
+                        </div>
+                        <span class="bd-count mono">× ${g.count}</span>
+                    `;
+                    body.appendChild(row);
+                });
+
+                totalLenEl.textContent = totalCut >= 1000 ? `${(totalCut / 1000).toFixed(2)} m` : `${totalCut.toFixed(1)} mm`;
+            },
+
+            // ==================== BOUNDING BOX & ZOOM ====================
+            getBoundingBox() {
+                let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                const exp = (x, y) => { if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y; };
+                this.entities.forEach(ent => {
+                    if (ent.type === 'LINE') { exp(ent.x1, ent.y1); exp(ent.x2, ent.y2); }
+                    else if (ent.type === 'CIRCLE') { exp(ent.cx - ent.r, ent.cy - ent.r); exp(ent.cx + ent.r, ent.cy + ent.r); }
+                    else if (ent.type === 'ARC') {
+                        const s = ent.startAngle * Math.PI / 180, e = ent.endAngle * Math.PI / 180;
+                        exp(ent.cx + ent.r * Math.cos(s), ent.cy + ent.r * Math.sin(s));
+                        exp(ent.cx + ent.r * Math.cos(e), ent.cy + ent.r * Math.sin(e));
+                        [0, 90, 180, 270].forEach(deg => {
+                            let d = deg; while (d < ent.startAngle) d += 360;
+                            if (d <= ent.endAngle) exp(ent.cx + ent.r * Math.cos(deg * Math.PI / 180), ent.cy + ent.r * Math.sin(deg * Math.PI / 180));
+                        });
+                    } else if (ent.type === 'POLYLINE' && ent.points) ent.points.forEach(p => exp(p.x, p.y));
+                });
+                if (!isFinite(minX)) return { minX: -50, minY: -50, maxX: 50, maxY: 50, w: 100, h: 100 };
+                return { minX, minY, maxX, maxY, w: maxX - minX, h: maxY - minY };
+            },
+
+            zoomFit() {
+                const bb = this.getBoundingBox();
+                const w = this.canvas.clientWidth || 800, h = this.canvas.clientHeight || 500;
+                const pad = 70;
+                this.view.scale = Math.max(0.05, Math.min((w - pad * 2) / Math.max(bb.w, 10), (h - pad * 2) / Math.max(bb.h, 10), 20));
+                this.view.offsetX = -((bb.minX + bb.maxX) / 2) * this.view.scale;
+                this.view.offsetY = ((bb.minY + bb.maxY) / 2) * this.view.scale;
+                document.getElementById('dimDisplay').textContent = `الأبعاد: ${bb.w.toFixed(1)} × ${bb.h.toFixed(1)} mm`;
+                this.render();
+            },
+
+            zoomIn() { this.view.scale = Math.min(40, this.view.scale * 1.25); this.render(); },
+            zoomOut() { this.view.scale = Math.max(0.05, this.view.scale / 1.25); this.render(); },
+
+            // ==================== TOUCH & MOUSE EVENTS (WITH PINCH ZOOM) ====================
+            bindCanvasEvents() {
+                const getPos = (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const t = e.touches ? e.touches[0] : e;
+                    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+                };
+
+                const onDown = (e) => {
+                    if (e.touches && e.touches.length === 2) {
+                        e.preventDefault();
+                        this.isDragging = false;
+                        this.pinchStartDist = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                        this.pinchStartScale = this.view.scale;
+                        return;
+                    }
+                    e.preventDefault();
+                    const sp = getPos(e);
+                    const wp = this.applySnap(this.screenToWorld(sp.x, sp.y));
+                    this.isDragging = true;
+                    this.dragStartScreen = sp;
+                    this.dragStartWorld = wp;
+                    this.tempEndWorld = wp;
+
+                    if (this.tool === 'select') {
+                        const hit = this.hitTest(this.screenToWorld(sp.x, sp.y));
+                        this.selectedIndex = hit;
+                        if (hit !== -1) {
+                            this.highlightedGroupKey = null;
+                            this.updateBreakdownUI();
+                            this.render();
+                        }
+                    }
+                };
+
+                const onMove = (e) => {
+                    if (e.touches && e.touches.length === 2 && this.pinchStartDist) {
+                        e.preventDefault();
+                        const d = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                        this.view.scale = Math.max(0.05, Math.min(40, this.pinchStartScale * (d / this.pinchStartDist)));
+                        this.render();
+                        return;
+                    }
+                    const sp = getPos(e);
+                    const wp = this.applySnap(this.screenToWorld(sp.x, sp.y));
+                    document.getElementById('coordDisplay').textContent = `X: ${wp.x.toFixed(1)}  Y: ${wp.y.toFixed(1)} mm`;
+
+                    if (!this.isDragging) return;
+                    e.preventDefault();
+
+                    if (this.tool === 'pan' || (this.tool === 'select' && this.selectedIndex === -1)) {
+                        this.view.offsetX += sp.x - this.dragStartScreen.x;
+                        this.view.offsetY += sp.y - this.dragStartScreen.y;
+                        this.dragStartScreen = sp;
+                        this.render();
+                    } else {
+                        this.tempEndWorld = wp;
+                        this.render();
+                    }
+                };
+
+                const onUp = () => {
+                    this.pinchStartDist = null;
+                    if (!this.isDragging) return;
+                    this.isDragging = false;
+                    const p1 = this.dragStartWorld, p2 = this.tempEndWorld;
+                    if (p1 && p2 && Math.hypot(p2.x - p1.x, p2.y - p1.y) > 0.5) {
+                        if (this.tool === 'line') {
+                            this.entities.push({ type: 'LINE', layer: this.activeLayer, label: 'خط يدوي', x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y });
+                            this.saveHistory();
+                        } else if (this.tool === 'rect') {
+                            this.entities.push({ type: 'POLYLINE', layer: this.activeLayer, label: 'مستطيل يدوي', closed: true, points: [{ x: p1.x, y: p1.y }, { x: p2.x, y: p1.y }, { x: p2.x, y: p2.y }, { x: p1.x, y: p2.y }] });
+                            this.saveHistory();
+                        } else if (this.tool === 'circle') {
+                            this.entities.push({ type: 'CIRCLE', layer: this.activeLayer, label: 'دائرة يدوية', cx: p1.x, cy: p1.y, r: Math.hypot(p2.x - p1.x, p2.y - p1.y) });
+                            this.saveHistory();
+                        } else if (this.tool === 'measure') {
+                            const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                            this.toast(`المسافة: ${dist.toFixed(2)} mm (${(dist / 10).toFixed(2)} cm)`, 'info');
+                        }
+                    }
+                    this.dragStartWorld = null;
+                    this.tempEndWorld = null;
+                    this.render();
+                };
+
+                this.canvas.addEventListener('mousedown', onDown);
+                window.addEventListener('mousemove', onMove);
+                window.addEventListener('mouseup', onUp);
+                this.canvas.addEventListener('touchstart', onDown, { passive: false });
+                window.addEventListener('touchmove', onMove, { passive: false });
+                window.addEventListener('touchend', onUp);
+                this.canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    this.view.scale = Math.max(0.05, Math.min(40, this.view.scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+                    this.render();
+                }, { passive: false });
+            },
+
+            hitTest(wp) {
+                const tol = 10 / this.view.scale;
+                for (let i = this.entities.length - 1; i >= 0; i--) {
+                    const ent = this.entities[i];
+                    if (!this.layers[ent.layer]?.visible) continue;
+                    if (ent.type === 'CIRCLE' && Math.abs(Math.hypot(wp.x - ent.cx, wp.y - ent.cy) - ent.r) <= tol) return i;
+                    if (ent.type === 'LINE' && this.pointToSeg(wp.x, wp.y, ent.x1, ent.y1, ent.x2, ent.y2) <= tol) return i;
+                    if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                        for (let j = 0; j < ent.points.length; j++) {
+                            if (!ent.closed && j === ent.points.length - 1) break;
+                            const a = ent.points[j], b = ent.points[(j + 1) % ent.points.length];
+                            if (this.pointToSeg(wp.x, wp.y, a.x, a.y, b.x, b.y) <= tol) return i;
+                        }
+                    }
+                }
+                return -1;
+            },
+
+            pointToSeg(px, py, x1, y1, x2, y2) {
+                const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+                if (l2 === 0) return Math.hypot(px - x1, py - y1);
+                const t = Math.max(0, Math.min(1, ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2));
+                return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+            },
+
+            // ==================== RENDER ====================
+            render() {
+                const ctx = this.ctx, w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+                ctx.clearRect(0, 0, w, h);
+                this.drawGrid(ctx, w, h);
+
+                this.entities.forEach((ent, idx) => {
+                    const layerDef = this.layers[ent.layer];
+                    if (!layerDef || !layerDef.visible) return;
+                    const isSel = (idx === this.selectedIndex) || (this.highlightedGroupKey && this.highlightedGroupKey === this.getEntityGroupInfo(ent).key);
+                    ctx.save();
+                    ctx.strokeStyle = isSel ? '#facc15' : layerDef.color;
+                    ctx.lineWidth = isSel ? 2.8 : (ent.layer === 'ENGRAVE' || ent.layer === 'CENTER' ? 1.2 : 1.8);
+                    if (ent.layer === 'ENGRAVE') ctx.setLineDash([5, 4]);
+                    else if (ent.layer === 'CENTER') ctx.setLineDash([14, 4, 3, 4]);
+
+                    ctx.beginPath();
+                    if (ent.type === 'LINE') {
+                        const p1 = this.worldToScreen(ent.x1, ent.y1), p2 = this.worldToScreen(ent.x2, ent.y2);
+                        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+                    } else if (ent.type === 'CIRCLE') {
+                        const c = this.worldToScreen(ent.cx, ent.cy);
+                        ctx.arc(c.x, c.y, ent.r * this.view.scale, 0, Math.PI * 2);
+                    } else if (ent.type === 'ARC') {
+                        const c = this.worldToScreen(ent.cx, ent.cy);
+                        ctx.arc(c.x, c.y, ent.r * this.view.scale, -(ent.startAngle * Math.PI / 180), -(ent.endAngle * Math.PI / 180), true);
+                    } else if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                        const p0 = this.worldToScreen(ent.points[0].x, ent.points[0].y);
+                        ctx.moveTo(p0.x, p0.y);
+                        for (let i = 1; i < ent.points.length; i++) {
+                            const pi = this.worldToScreen(ent.points[i].x, ent.points[i].y);
+                            ctx.lineTo(pi.x, pi.y);
+                        }
+                        if (ent.closed) ctx.closePath();
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                if (this.isDragging && this.dragStartWorld && this.tempEndWorld && this.tool !== 'pan' && this.tool !== 'select') {
+                    const p1 = this.worldToScreen(this.dragStartWorld.x, this.dragStartWorld.y);
+                    const p2 = this.worldToScreen(this.tempEndWorld.x, this.tempEndWorld.y);
+                    ctx.save();
+                    ctx.strokeStyle = this.tool === 'measure' ? '#facc15' : '#38bdf8';
+                    ctx.lineWidth = 1.6;
+                    ctx.setLineDash([6, 4]);
+                    ctx.beginPath();
+                    if (this.tool === 'line' || this.tool === 'measure') { ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); }
+                    else if (this.tool === 'rect') ctx.rect(p1.x, p1.y, p2.x - p1.x, p2.y - p1.y);
+                    else if (this.tool === 'circle') ctx.arc(p1.x, p1.y, Math.hypot(p2.x - p1.x, p2.y - p1.y), 0, Math.PI * 2);
+                    ctx.stroke();
+                    if (this.tool === 'measure') {
+                        const dist = Math.hypot(this.tempEndWorld.x - this.dragStartWorld.x, this.tempEndWorld.y - this.dragStartWorld.y);
+                        ctx.fillStyle = '#facc15';
+                        ctx.font = 'bold 12px monospace';
+                        ctx.fillText(`${dist.toFixed(1)} mm`, (p1.x + p2.x) / 2 + 6, (p1.y + p2.y) / 2 - 6);
+                    }
+                    ctx.restore();
+                }
+            },
+
+            drawGrid(ctx, w, h) {
+                let stepMM = 10;
+                if (this.view.scale < 0.4) stepMM = 50;
+                else if (this.view.scale < 0.9) stepMM = 25;
+                else if (this.view.scale > 4) stepMM = 5;
+                const stepPx = stepMM * this.view.scale;
+                const origin = this.worldToScreen(0, 0);
+
+                ctx.save();
+                ctx.strokeStyle = 'rgba(51, 65, 85, 0.35)';
+                ctx.lineWidth = 1;
+                for (let x = origin.x % stepPx; x < w; x += stepPx) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+                for (let y = origin.y % stepPx; y < h; y += stepPx) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.moveTo(0, origin.y); ctx.lineTo(w, origin.y); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(origin.x, 0); ctx.lineTo(origin.x, h); ctx.stroke();
+                ctx.restore();
+            },
+
+            // ==================== OFFLINE EXPORTS (NATIVE PDF, DXF, SVG) ====================
+            downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            },
+
+            // Pure JS Offline PDF 1.4 Generator (Zero external libraries!)
+            buildNativeJpegPDF(jpegDataUrl, imgW, imgH) {
+                const b64 = jpegDataUrl.split(',')[1];
+                const binStr = atob(b64);
+                const imgBytes = new Uint8Array(binStr.length);
+                for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+                const enc = new TextEncoder();
+                const chunks = [];
+                const offsets = [0];
+                let byteLen = 0;
+
+                const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); byteLen += b.length; };
+                const pushBytes = (b) => { chunks.push(b); byteLen += b.length; };
+
+                // A4 Landscape in PDF points (297mm x 210mm)
+                const pw = '841.89', ph = '595.28';
+                pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+                offsets.push(byteLen);
+                pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+                offsets.push(byteLen);
+                pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+                offsets.push(byteLen);
+                pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+                offsets.push(byteLen);
+                pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+                pushBytes(imgBytes);
+                pushStr('\nendstream\nendobj\n');
+
+                const drawStream = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ\n`;
+                offsets.push(byteLen);
+                pushStr(`5 0 obj\n<< /Length ${drawStream.length} >>\nstream\n${drawStream}endstream\nendobj\n`);
+
+                const xrefPos = byteLen;
+                pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+                for (let i = 1; i < offsets.length; i++) {
+                    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+                }
+                pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+                return new Blob(chunks, { type: 'application/pdf' });
+            },
+
+            exportPDF() {
+                if (this.entities.length === 0) {
+                    this.toast('اللوحة فارغة! ارسم شكلاً أولاً للتصدير.', 'error');
+                    return;
+                }
+                try {
+                    const W = 2200, H = 1556;
+                    const off = document.createElement('canvas');
+                    off.width = W; off.height = H;
+                    const ctx = off.getContext('2d');
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, W, H);
+
+                    const m = 45;
+                    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+                    ctx.strokeRect(m, m, W - m * 2, H - m * 2);
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(m + 10, m + 10, W - (m + 10) * 2, H - (m + 10) * 2);
+
+                    const sidePanelW = 540, sideX = W - m - 10 - sidePanelW;
+                    const drawX = m + 30, drawY = m + 30, drawW = sideX - drawX - 30, drawH = H - (m + 30) * 2;
+
+                    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(sideX, m + 10); ctx.lineTo(sideX, H - m - 10); ctx.stroke();
+
+                    ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+                    for (let gx = drawX; gx < sideX; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, m + 12); ctx.lineTo(gx, H - m - 12); ctx.stroke(); }
+                    for (let gy = m + 12; gy < H - m - 12; gy += 40) { ctx.beginPath(); ctx.moveTo(m + 12, gy); ctx.lineTo(sideX, gy); ctx.stroke(); }
+
+                    const bb = this.getBoundingBox();
+                    const pad = 140;
+                    const scale = Math.min((drawW - pad * 2) / Math.max(bb.w, 10), (drawH - pad * 2) / Math.max(bb.h, 10));
+                    const cxW = (bb.minX + bb.maxX) / 2, cyW = (bb.minY + bb.maxY) / 2;
+                    const cxS = drawX + drawW / 2, cyS = drawY + drawH / 2;
+                    const toPx = (wx, wy) => ({ x: cxS + (wx - cxW) * scale, y: cyS - (wy - cyW) * scale });
+
+                    const printColors = { OUTLINE: '#0f172a', HOLES: '#be123c', ENGRAVE: '#0369a1', CENTER: '#d97706' };
+                    this.entities.forEach(ent => {
+                        if (!this.layers[ent.layer]?.visible) return;
+                        ctx.save();
+                        ctx.strokeStyle = printColors[ent.layer] || '#0f172a';
+                        ctx.lineWidth = ent.layer === 'OUTLINE' ? 3.2 : (ent.layer === 'HOLES' ? 2.4 : 1.6);
+                        if (ent.layer === 'ENGRAVE') ctx.setLineDash([10, 6]);
+                        else if (ent.layer === 'CENTER') ctx.setLineDash([22, 6, 4, 6]);
+                        ctx.beginPath();
+                        if (ent.type === 'LINE') { const p1 = toPx(ent.x1, ent.y1), p2 = toPx(ent.x2, ent.y2); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); }
+                        else if (ent.type === 'CIRCLE') { const c = toPx(ent.cx, ent.cy); ctx.arc(c.x, c.y, ent.r * scale, 0, Math.PI * 2); }
+                        else if (ent.type === 'ARC') { const c = toPx(ent.cx, ent.cy); ctx.arc(c.x, c.y, ent.r * scale, -(ent.startAngle * Math.PI / 180), -(ent.endAngle * Math.PI / 180), true); }
+                        else if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                            const p0 = toPx(ent.points[0].x, ent.points[0].y); ctx.moveTo(p0.x, p0.y);
+                            for (let i = 1; i < ent.points.length; i++) { const pi = toPx(ent.points[i].x, ent.points[i].y); ctx.lineTo(pi.x, pi.y); }
+                            if (ent.closed) ctx.closePath();
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                    });
+
+                    // Dimensions
+                    const tl = toPx(bb.minX, bb.maxY), br = toPx(bb.maxX, bb.minY);
+                    ctx.save();
+                    ctx.strokeStyle = '#0284c7'; ctx.fillStyle = '#0284c7'; ctx.lineWidth = 1.8;
+                    ctx.font = 'bold 24px monospace'; ctx.textAlign = 'center';
+                    const dimY = br.y + 55;
+                    ctx.beginPath(); ctx.moveTo(tl.x, br.y + 12); ctx.lineTo(tl.x, dimY + 12); ctx.moveTo(br.x, br.y + 12); ctx.lineTo(br.x, dimY + 12); ctx.moveTo(tl.x, dimY); ctx.lineTo(br.x, dimY); ctx.stroke();
+                    ctx.fillText(`W = ${bb.w.toFixed(1)} mm`, (tl.x + br.x) / 2, dimY + 32);
+
+                    const dimX = tl.x - 55;
+                    ctx.beginPath(); ctx.moveTo(tl.x - 12, tl.y); ctx.lineTo(dimX - 12, tl.y); ctx.moveTo(tl.x - 12, br.y); ctx.lineTo(dimX - 12, br.y); ctx.moveTo(dimX, tl.y); ctx.lineTo(dimX, br.y); ctx.stroke();
+                    ctx.save(); ctx.translate(dimX - 24, (tl.y + br.y) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(`H = ${bb.h.toFixed(1)} mm`, 0, 0); ctx.restore();
+                    ctx.restore();
+
+                    // Right Title Block
+                    const panelRight = W - m - 10, padS = 24;
+                    ctx.fillStyle = '#0f172a'; ctx.fillRect(sideX, m + 10, sidePanelW, 130);
+                    ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 44px sans-serif'; ctx.textAlign = 'center';
+                    ctx.fillText('Helal HG', sideX + sidePanelW / 2, m + 74);
+                    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 22px sans-serif';
+                    ctx.fillText('ورشة خراطة المعادن والتصميم الهندسي', sideX + sidePanelW / 2, m + 116);
+
+                    let curY = m + 176;
+                    ctx.textAlign = 'right'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 22px sans-serif';
+                    ctx.fillText(`اسم الرسم: ${this.currentDesignName || 'تصميم هندسي'}`, panelRight - padS, curY);
+                    curY += 38; ctx.fillStyle = '#334155'; ctx.font = '600 20px sans-serif';
+                    ctx.fillText(`التاريخ: ${new Date().toLocaleDateString('ar-EG')}   |   الوحدة: مليمتر (mm)`, panelRight - padS, curY);
+                    curY += 34; ctx.fillText(`الأبعاد الكلية: ${bb.w.toFixed(1)} × ${bb.h.toFixed(1)} mm`, panelRight - padS, curY);
+
+                    curY += 24; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(sideX + 15, curY); ctx.lineTo(panelRight - 15, curY); ctx.stroke();
+
+                    curY += 40; ctx.fillStyle = '#0284c7'; ctx.font = 'bold 24px sans-serif';
+                    ctx.fillText(`تفاصيل عناصر الرسم (${this.entities.length} عنصر)`, panelRight - padS, curY);
+
+                    curY += 18;
+                    const groups = new Map(); let totalLen = 0;
+                    this.entities.forEach(ent => {
+                        if (ent.layer !== 'CENTER') totalLen += this.getEntityLength(ent);
+                        const info = this.getEntityGroupInfo(ent);
+                        if (!groups.has(info.key)) groups.set(info.key, { ...info, count: 0 });
+                        groups.get(info.key).count++;
+                    });
+
+                    let rIdx = 0;
+                    groups.forEach(g => {
+                        if (curY > H - m - 160 || rIdx >= 14) return;
+                        curY += 54;
+                        ctx.fillStyle = rIdx % 2 === 0 ? '#f8fafc' : '#ffffff';
+                        ctx.fillRect(sideX + 14, curY - 36, sidePanelW - 28, 48);
+                        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+                        ctx.strokeRect(sideX + 14, curY - 36, sidePanelW - 28, 48);
+
+                        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'right';
+                        ctx.fillText(g.name.length > 26 ? g.name.slice(0, 25) + '…' : g.name, panelRight - 26, curY - 12);
+                        if (g.spec) { ctx.fillStyle = '#64748b'; ctx.font = '600 15px monospace'; ctx.fillText(g.spec, panelRight - 26, curY + 7); }
+                        ctx.fillStyle = '#0284c7'; ctx.font = 'bold 22px monospace'; ctx.textAlign = 'left';
+                        ctx.fillText(`x ${g.count}`, sideX + 28, curY - 4);
+                        rIdx++;
+                    });
+
+                    const footY = H - m - 120;
+                    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(sideX + 10, footY, sidePanelW - 20, 100);
+                    ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(sideX + 10, footY, sidePanelW - 20, 100);
+                    ctx.textAlign = 'right'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px sans-serif';
+                    const cutStr = totalLen >= 1000 ? `${(totalLen / 1000).toFixed(2)} متر` : `${totalLen.toFixed(1)} مم`;
+                    ctx.fillText(`إجمالي طول المسار / القص: ${cutStr}`, panelRight - 26, footY + 38);
+                    ctx.fillStyle = '#475569'; ctx.font = '600 18px sans-serif';
+                    ctx.fillText('Helal HG Offline CAD — جميع المقاسات بالمليمتر (mm)', panelRight - 26, footY + 76);
+
+                    const jpegUrl = off.toDataURL('image/jpeg', 0.92);
+                    const pdfBlob = this.buildNativeJpegPDF(jpegUrl, W, H);
+                    this.downloadBlob(pdfBlob, 'Helal_HG_Blueprint.pdf');
+                    this.toast('تم تصدير اللوحة الهندسية PDF بنجاح (أوفلاين)!', 'success');
+                } catch (err) {
+                    this.toast('حدث خطأ أثناء تصدير PDF.', 'error');
+                }
+            },
+
+            exportDXF() {
+                if (this.entities.length === 0) { this.toast('اللوحة فارغة!', 'error'); return; }
+                let dxf = `0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n`;
+                this.entities.forEach(ent => {
+                    if (!this.layers[ent.layer]?.visible) return;
+                    const layer = ent.layer || 'OUTLINE', color = this.layers[layer]?.dxfColor || 7;
+                    if (ent.type === 'LINE') dxf += `0\nLINE\n8\n${layer}\n62\n${color}\n10\n${ent.x1.toFixed(4)}\n20\n${ent.y1.toFixed(4)}\n30\n0.0\n11\n${ent.x2.toFixed(4)}\n21\n${ent.y2.toFixed(4)}\n31\n0.0\n`;
+                    else if (ent.type === 'CIRCLE') dxf += `0\nCIRCLE\n8\n${layer}\n62\n${color}\n10\n${ent.cx.toFixed(4)}\n20\n${ent.cy.toFixed(4)}\n30\n0.0\n40\n${ent.r.toFixed(4)}\n`;
+                    else if (ent.type === 'ARC') dxf += `0\nARC\n8\n${layer}\n62\n${color}\n10\n${ent.cx.toFixed(4)}\n20\n${ent.cy.toFixed(4)}\n30\n0.0\n40\n${ent.r.toFixed(4)}\n50\n${ent.startAngle.toFixed(4)}\n51\n${ent.endAngle.toFixed(4)}\n`;
+                    else if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                        for (let i = 0; i < ent.points.length; i++) {
+                            if (!ent.closed && i === ent.points.length - 1) break;
+                            const a = ent.points[i], b = ent.points[(i + 1) % ent.points.length];
+                            dxf += `0\nLINE\n8\n${layer}\n62\n${color}\n10\n${a.x.toFixed(4)}\n20\n${a.y.toFixed(4)}\n30\n0.0\n11\n${b.x.toFixed(4)}\n21\n${b.y.toFixed(4)}\n31\n0.0\n`;
+                        }
+                    }
+                });
+                dxf += `0\nENDSEC\n0\nEOF\n`;
+                this.downloadBlob(new Blob([dxf], { type: 'application/dxf' }), 'Helal_HG_Design.dxf');
+                this.toast('تم تصدير ملف DXF بنجاح!', 'success');
+            },
+
+            exportSVG() {
+                if (this.entities.length === 0) { this.toast('اللوحة فارغة!', 'error'); return; }
+                const bb = this.getBoundingBox(), pad = 15;
+                const vx = bb.minX - pad, vy = -(bb.maxY + pad), vw = bb.w + pad * 2, vh = bb.h + pad * 2;
+                const colors = { OUTLINE: '#000000', HOLES: '#e11d48', ENGRAVE: '#0284c7', CENTER: '#d97706' };
+                let svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}" width="${vw.toFixed(2)}mm" height="${vh.toFixed(2)}mm">\n<g fill="none" stroke-width="0.6">\n`;
+                this.entities.forEach(ent => {
+                    if (!this.layers[ent.layer]?.visible) return;
+                    const st = colors[ent.layer] || '#000000';
+                    if (ent.type === 'LINE') svg += `  <line x1="${ent.x1.toFixed(3)}" y1="${(-ent.y1).toFixed(3)}" x2="${ent.x2.toFixed(3)}" y2="${(-ent.y2).toFixed(3)}" stroke="${st}" />\n`;
+                    else if (ent.type === 'CIRCLE') svg += `  <circle cx="${ent.cx.toFixed(3)}" cy="${(-ent.cy).toFixed(3)}" r="${ent.r.toFixed(3)}" stroke="${st}" />\n`;
+                    else if (ent.type === 'ARC') {
+                        const s = ent.startAngle * Math.PI / 180, e = ent.endAngle * Math.PI / 180;
+                        let sw = ent.endAngle - ent.startAngle; if (sw < 0) sw += 360;
+                        svg += `  <path d="M ${(ent.cx + ent.r * Math.cos(s)).toFixed(3)} ${(-(ent.cy + ent.r * Math.sin(s))).toFixed(3)} A ${ent.r.toFixed(3)} ${ent.r.toFixed(3)} 0 ${sw > 180 ? 1 : 0} 0 ${(ent.cx + ent.r * Math.cos(e)).toFixed(3)} ${(-(ent.cy + ent.r * Math.sin(e))).toFixed(3)}" stroke="${st}" />\n`;
+                    } else if (ent.type === 'POLYLINE' && ent.points?.length > 1) {
+                        const pts = ent.points.map(p => `${p.x.toFixed(3)},${(-p.y).toFixed(3)}`).join(' ');
+                        svg += `  <${ent.closed ? 'polygon' : 'polyline'} points="${pts}" stroke="${st}" />\n`;
+                    }
+                });
+                svg += `</g>\n</svg>`;
+                this.downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'Helal_HG_Design.svg');
+                this.toast('تم تصدير ملف SVG بنجاح!', 'success');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => cadApp.init());
+    </script>
+</body>
+</html>
